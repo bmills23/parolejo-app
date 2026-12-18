@@ -1,0 +1,9 @@
+{
+  "about": "Word spans set by hand from the spectrogram, applied by tool/align_lessons.py over the computed ones. Keyed by lesson, then word index (punctuation not counted).",
+  "lessons": {
+    "12": {
+      "394": {"text": "N", "startMs": 265045, "endMs": 265400, "why": "stammer 'Nnnnu': one long n with no edge between N and nu"},
+      "395": {"text": "nu", "startMs": 265400, "endMs": 266135, "why": "same stammer"}
+    }
+  }
+}

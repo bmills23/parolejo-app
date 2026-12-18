@@ -1,0 +1,128 @@
+{
+  "_note": "Original enrichment content authored for Parolejo (not from the source course).",
+  "affixExamples": {
+    "dis": [
+      {"eo": "disĵeti", "en": "to scatter (dis- + ĵeti 'to throw')"},
+      {"eo": "dissendi", "en": "to broadcast, distribute (dis- + sendi 'to send')"}
+    ],
+    "ek": [
+      {"eo": "ekvidi", "en": "to catch sight of (ek- + vidi 'to see')"},
+      {"eo": "ekiri", "en": "to set off (ek- + iri 'to go')"}
+    ],
+    "for": [
+      {"eo": "foriri", "en": "to leave, go away (for- + iri 'to go')"},
+      {"eo": "forĵeti", "en": "to throw away (for- + ĵeti 'to throw')"}
+    ],
+    "ge": [
+      {"eo": "gepatroj", "en": "parents (ge- + patro 'father')"},
+      {"eo": "gesinjoroj", "en": "ladies and gentlemen (ge- + sinjoro 'sir')"}
+    ],
+    "mal": [
+      {"eo": "malbona", "en": "bad (mal- + bona 'good')"},
+      {"eo": "malfermi", "en": "to open (mal- + fermi 'to close')"}
+    ],
+    "re": [
+      {"eo": "reveni", "en": "to come back (re- + veni 'to come')"},
+      {"eo": "refari", "en": "to redo (re- + fari 'to do')"}
+    ],
+    "ad": [
+      {"eo": "parolado", "en": "a speech, ongoing talking (parol- + -ad)"},
+      {"eo": "kurado", "en": "running (kuri 'to run' + -ad)"}
+    ],
+    "an": [
+      {"eo": "klubano", "en": "club member (klubo 'club' + -an)"},
+      {"eo": "urbano", "en": "city-dweller (urbo 'city' + -an)"}
+    ],
+    "ar": [
+      {"eo": "arbaro", "en": "forest (arbo 'tree' + -ar)"},
+      {"eo": "vortaro", "en": "dictionary (vorto 'word' + -ar)"}
+    ],
+    "aĉ": [
+      {"eo": "domaĉo", "en": "hovel, shabby house (domo 'house' + -aĉ)"},
+      {"eo": "veteraĉo", "en": "nasty weather (vetero 'weather' + -aĉ)"}
+    ],
+    "aĵ": [
+      {"eo": "manĝaĵo", "en": "food (manĝi 'to eat' + -aĵ)"},
+      {"eo": "novaĵo", "en": "a piece of news (nova 'new' + -aĵ)"}
+    ],
+    "ebl": [
+      {"eo": "videbla", "en": "visible (vidi 'to see' + -ebl)"},
+      {"eo": "kredebla", "en": "believable (kredi 'to believe' + -ebl)"}
+    ],
+    "ec": [
+      {"eo": "amikeco", "en": "friendship (amiko 'friend' + -ec)"},
+      {"eo": "boneco", "en": "goodness (bona 'good' + -ec)"}
+    ],
+    "eg": [
+      {"eo": "domego", "en": "mansion (domo 'house' + -eg)"},
+      {"eo": "varmega", "en": "very hot (varma 'warm' + -eg)"}
+    ],
+    "ej": [
+      {"eo": "lernejo", "en": "school (lerni 'to learn' + -ej)"},
+      {"eo": "kuirejo", "en": "kitchen (kuiri 'to cook' + -ej)"}
+    ],
+    "er": [
+      {"eo": "neĝero", "en": "snowflake (neĝo 'snow' + -er)"},
+      {"eo": "sablero", "en": "grain of sand (sablo 'sand' + -er)"}
+    ],
+    "estr": [
+      {"eo": "lernejestro", "en": "headmaster (lernejo 'school' + -estr)"},
+      {"eo": "ŝipestro", "en": "ship's captain (ŝipo 'ship' + -estr)"}
+    ],
+    "et": [
+      {"eo": "dometo", "en": "cottage, little house (domo 'house' + -et)"},
+      {"eo": "varmeta", "en": "warmish (varma 'warm' + -et)"}
+    ],
+    "ig": [
+      {"eo": "purigi", "en": "to clean, make clean (pura 'clean' + -ig)"},
+      {"eo": "grandigi", "en": "to enlarge (granda 'big' + -ig)"}
+    ],
+    "il": [
+      {"eo": "tranĉilo", "en": "knife (tranĉi 'to cut' + -il)"},
+      {"eo": "kombilo", "en": "comb (kombi 'to comb' + -il)"}
+    ],
+    "in": [
+      {"eo": "patrino", "en": "mother (patro 'father' + -in)"},
+      {"eo": "instruistino", "en": "female teacher (instruisto 'teacher' + -in)"}
+    ],
+    "ind": [
+      {"eo": "vidinda", "en": "worth seeing (vidi 'to see' + -ind)"},
+      {"eo": "kredinda", "en": "credible (kredi 'to believe' + -ind)"}
+    ],
+    "ist": [
+      {"eo": "instruisto", "en": "teacher (instrui 'to teach' + -ist)"},
+      {"eo": "dentisto", "en": "dentist (dento 'tooth' + -ist)"}
+    ],
+    "iĝ": [
+      {"eo": "ruĝiĝi", "en": "to blush, turn red (ruĝa 'red' + -iĝ)"},
+      {"eo": "edziĝi", "en": "to get married, of a man (edzo 'husband' + -iĝ)"}
+    ],
+    "uj": [
+      {"eo": "monujo", "en": "wallet (mono 'money' + -uj)"},
+      {"eo": "salujo", "en": "salt-cellar (salo 'salt' + -uj)"}
+    ],
+    "ul": [
+      {"eo": "junulo", "en": "a young person (juna 'young' + -ul)"},
+      {"eo": "riĉulo", "en": "a rich person (riĉa 'rich' + -ul)"}
+    ],
+    "um": [
+      {"eo": "kolumo", "en": "collar (kolo 'neck' + -um)"},
+      {"eo": "plenumi", "en": "to fulfil (plena 'full' + -um)"}
+    ]
+  },
+  "colorMaking": {
+    "intro": "Esperanto builds new colors from old ones. Compound two color roots, attach a thing's name with -kolora ('...-colored'), or shade with hel- (light) and malhel- (dark).",
+    "examples": [
+      {"eo": "rozkolora", "en": "pink (rose-colored)", "note": "rozo 'rose' + kolora"},
+      {"eo": "oranĝkolora", "en": "orange", "note": "oranĝo 'orange (fruit)' + kolora"},
+      {"eo": "ĉielblua", "en": "sky blue", "note": "ĉielo 'sky' + blua"},
+      {"eo": "helverda", "en": "light green", "note": "hel- 'light/pale' + verda"},
+      {"eo": "malhelverda", "en": "dark green", "note": "malhel- 'dark' + verda"},
+      {"eo": "helblua", "en": "light blue", "note": "hel- + blua"},
+      {"eo": "flavruĝa", "en": "orange-ish (yellow-red)", "note": "flava + ruĝa"},
+      {"eo": "grizblua", "en": "grey-blue", "note": "griza + blua"},
+      {"eo": "brunruĝa", "en": "reddish brown", "note": "bruna + ruĝa"},
+      {"eo": "verdflava", "en": "yellow-green", "note": "verda + flava"}
+    ]
+  }
+}

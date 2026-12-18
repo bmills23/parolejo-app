@@ -1,0 +1,568 @@
+{
+  "lessons": {
+    "1": [
+      {
+        "id": "01-a",
+        "question": "Kio estas Marko?",
+        "options": [
+          "laboristo",
+          "lernanto kaj sportisto",
+          "instruistino"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 4,
+          "end": 8
+        },
+        "reviewed": false
+      },
+      {
+        "id": "01-b",
+        "question": "Kie Marko nun sidas?",
+        "options": [
+          "en hotelo",
+          "sur tablo",
+          "en ĉambro"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 9,
+          "end": 15
+        },
+        "reviewed": false
+      },
+      {
+        "id": "01-c",
+        "question": "Kie laboras la patro de Marko?",
+        "options": [
+          "en hotelo",
+          "en ĉambro",
+          "sur tablo"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 48,
+          "end": 55
+        },
+        "reviewed": false
+      }
+    ],
+    "2": [
+      {
+        "id": "02-a",
+        "question": "Kion Marko nun volas fari?",
+        "options": [
+          "paroli",
+          "legi",
+          "trinki"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 33,
+          "end": 41
+        },
+        "reviewed": false
+      },
+      {
+        "id": "02-b",
+        "question": "Kio estas ankoraŭ varma?",
+        "options": [
+          "la hejmo",
+          "Ana",
+          "la kafo"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 72,
+          "end": 78
+        },
+        "reviewed": false
+      },
+      {
+        "id": "02-c",
+        "question": "Kion Marko rigardis?",
+        "options": [
+          "bonan libron",
+          "la belajn okulojn",
+          "malvarman kafon"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 90,
+          "end": 96
+        },
+        "reviewed": false
+      }
+    ],
+    "3": [
+      {
+        "id": "03-a",
+        "question": "Kie Ana kaj Marko longe parolis?",
+        "options": [
+          "tra la strato",
+          "antaŭ la lernejo",
+          "en unu loko"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 0,
+          "end": 7
+        },
+        "reviewed": false
+      },
+      {
+        "id": "03-b",
+        "question": "Kion la kelnero alportis?",
+        "options": [
+          "multajn kukojn",
+          "cent dolarojn",
+          "sufiĉan monon"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 45,
+          "end": 49
+        },
+        "reviewed": false
+      },
+      {
+        "id": "03-c",
+        "question": "Kia estis la vizaĝo de Marko?",
+        "options": [
+          "riĉa",
+          "varma",
+          "malĝoja"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 68,
+          "end": 71
+        },
+        "reviewed": false
+      }
+    ],
+    "4": [
+      {
+        "id": "04-a",
+        "question": "Kion Marko skribis?",
+        "options": [
+          "belan leteron",
+          "mian libron",
+          "bonan lecionon"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 0,
+          "end": 5
+        },
+        "reviewed": false
+      },
+      {
+        "id": "04-b",
+        "question": "Kion la fratino serĉis?",
+        "options": [
+          "mian leteron",
+          "mian ĉambron",
+          "mian libron"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 85,
+          "end": 89
+        },
+        "reviewed": false
+      },
+      {
+        "id": "04-c",
+        "question": "Kion la fratino ne plu legos?",
+        "options": [
+          "mian libron",
+          "leterojn de aliaj",
+          "bonan lecionon"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 112,
+          "end": 122
+        },
+        "reviewed": false
+      }
+    ],
+    "5": [
+      {
+        "id": "05-a",
+        "question": "Kiu estas sinjoro Rapid?",
+        "options": [
+          "Vendisto",
+          "amiko de Marko",
+          "ŝia edzo"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 0,
+          "end": 8
+        },
+        "reviewed": false
+      },
+      {
+        "id": "05-b",
+        "question": "Kia estas la malnova aŭto de sinjoro Rapid?",
+        "options": [
+          "la plej multekosta",
+          "la plej bona",
+          "la plej malmultekosta"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 72,
+          "end": 88
+        },
+        "reviewed": false
+      },
+      {
+        "id": "05-c",
+        "question": "Kiu estas la edzo de la bela sinjorino?",
+        "options": [
+          "la vendisto",
+          "Sinjoro Rapid",
+          "Marko"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 104,
+          "end": 129
+        },
+        "reviewed": false
+      }
+    ],
+    "6": [
+      {
+        "id": "06-a",
+        "question": "Kio faligis Majan sur strato?",
+        "options": [
+          "doktoro",
+          "Ŝia patrino",
+          "aŭto"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 9,
+          "end": 18
+        },
+        "reviewed": false
+      },
+      {
+        "id": "06-b",
+        "question": "Kiam venis la doktoro?",
+        "options": [
+          "matene kaj vespere",
+          "je la naŭa horo",
+          "Post unu semajno"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 37,
+          "end": 47
+        },
+        "reviewed": false
+      },
+      {
+        "id": "06-c",
+        "question": "Kiom longe Maja devas resti hejme?",
+        "options": [
+          "Unu semajnon",
+          "tri tagoj",
+          "Morgaŭ"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 65,
+          "end": 73
+        },
+        "reviewed": false
+      }
+    ],
+    "7": [
+      {
+        "id": "07-a",
+        "question": "Kion Marko faris, kiam li vidis la sunon?",
+        "options": [
+          "dormis",
+          "eksaltis",
+          "eksidis"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 5,
+          "end": 12
+        },
+        "reviewed": false
+      },
+      {
+        "id": "07-b",
+        "question": "Kiu diris: \"Kia malsaĝa knabo\"?",
+        "options": [
+          "Marko",
+          "la instruistino",
+          "La homoj"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 60,
+          "end": 68
+        },
+        "reviewed": false
+      },
+      {
+        "id": "07-c",
+        "question": "Kial la lernejo estis fermita?",
+        "options": [
+          "Hodiaŭ estas dimanĉo",
+          "Ĉiam li malfruas",
+          "la instruistino malŝatas tion"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 107,
+          "end": 109
+        },
+        "reviewed": false
+      }
+    ],
+    "8": [
+      {
+        "id": "08-a",
+        "question": "Kia estis la patrino hodiaŭ?",
+        "options": [
+          "tre maltrankvila",
+          "malĝoja",
+          "malsaĝa"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 0,
+          "end": 5
+        },
+        "reviewed": false
+      },
+      {
+        "id": "08-b",
+        "question": "Kio estas la problemo, laŭ la patrino?",
+        "options": [
+          "mi lernis multe",
+          "vi devas lerni multe pli",
+          "vi ne estas malsaĝa"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 105,
+          "end": 113
+        },
+        "reviewed": false
+      },
+      {
+        "id": "08-c",
+        "question": "Pri kio la knabo havas bonan noton?",
+        "options": [
+          "sporto",
+          "ludo",
+          "muziko"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 127,
+          "end": 134
+        },
+        "reviewed": false
+      }
+    ],
+    "9": [
+      {
+        "id": "09-a",
+        "question": "Kion Petro volas kunporti?",
+        "options": [
+          "sekreton",
+          "la libron",
+          "sian aŭton"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 32,
+          "end": 40
+        },
+        "reviewed": false
+      },
+      {
+        "id": "09-b",
+        "question": "Kiu donis al ili sian aŭton?",
+        "options": [
+          "Bonifacio",
+          "Petro",
+          "Maria"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 60,
+          "end": 77
+        },
+        "reviewed": false
+      },
+      {
+        "id": "09-c",
+        "question": "Kio ankaŭ estis en la aŭto?",
+        "options": [
+          "la domo",
+          "la vagonaro",
+          "la vestaĵoj"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 107,
+          "end": 113
+        },
+        "reviewed": false
+      }
+    ],
+    "10": [
+      {
+        "id": "10-a",
+        "question": "Kio mankas en la hejmo?",
+        "options": [
+          "kuko",
+          "tempo",
+          "lakto"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 36,
+          "end": 44
+        },
+        "reviewed": false
+      },
+      {
+        "id": "10-b",
+        "question": "Kun kiuj Marko ŝatus ekskursi?",
+        "options": [
+          "klubanoj",
+          "familianoj",
+          "Maria kaj Petro"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 58,
+          "end": 70
+        },
+        "reviewed": false
+      },
+      {
+        "id": "10-c",
+        "question": "Kiu telefonis antaŭ kelkaj minutoj?",
+        "options": [
+          "Maria",
+          "Ana",
+          "Petro"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 201,
+          "end": 212
+        },
+        "reviewed": false
+      }
+    ],
+    "11": [
+      {
+        "id": "11-a",
+        "question": "Kiun la gondolisto ekvidis kun rideto?",
+        "options": [
+          "Pietron",
+          "mariston",
+          "junulinon"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 73,
+          "end": 89
+        },
+        "reviewed": false
+      },
+      {
+        "id": "11-b",
+        "question": "Kio subakvigis la gondolon de Pietro?",
+        "options": [
+          "mia estro",
+          "la Turkoj",
+          "Granda ŝipo"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 157,
+          "end": 161
+        },
+        "reviewed": false
+      },
+      {
+        "id": "11-c",
+        "question": "Kial oni timas sendi Jakopon en malliberejon?",
+        "options": [
+          "Li scias tro da sekretoj",
+          "Estis grava homo",
+          "lia vizaĝo estis senkolora"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 290,
+          "end": 294
+        },
+        "reviewed": false
+      }
+    ],
+    "12": [
+      {
+        "id": "12-a",
+        "question": "Kion Adriano Pipelbom malŝatis?",
+        "options": [
+          "la noktan naturon",
+          "la grafinon",
+          "la vizaĝon"
+        ],
+        "answer": 0,
+        "evidence": {
+          "start": 104,
+          "end": 127
+        },
+        "reviewed": false
+      },
+      {
+        "id": "12-b",
+        "question": "En kies bieno promenas Pipelbom?",
+        "options": [
+          "de la policano",
+          "de teroristoj",
+          "de la grafino"
+        ],
+        "answer": 2,
+        "evidence": {
+          "start": 367,
+          "end": 380
+        },
+        "reviewed": false
+      },
+      {
+        "id": "12-c",
+        "question": "Kiu provis kapti la grafinon?",
+        "options": [
+          "la polico",
+          "teroristoj",
+          "Pipelbom"
+        ],
+        "answer": 1,
+        "evidence": {
+          "start": 406,
+          "end": 431
+        },
+        "reviewed": false
+      }
+    ]
+  }
+}

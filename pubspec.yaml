@@ -1,0 +1,200 @@
+name: esperanto12
+description: "Parolejo: a free Esperanto course app based on the Zagreb Method, with lessons, audio, exercises, flashcards, and a dictionary."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+#
+# Versioning policy (single source of truth): see docs/VERSIONING.md.
+# Pre-1.0 beta line. build-name is the marketing version (Android versionName /
+# iOS CFBundleShortVersionString); the +N build-number (Android versionCode /
+# iOS CFBundleVersion) MUST strictly increase on every store upload.
+version: 0.7.0+4
+
+environment:
+  sdk: ^3.10.7
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.3.1
+  flutter_markdown: ^0.7.7+1
+  shared_preferences: ^2.5.5
+  just_audio: ^0.10.5
+  audio_service: ^0.18.18
+  url_launcher: ^6.3.0
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+  yaml: ^3.1.3
+  flutter_launcher_icons: ^0.14.3
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  assets:
+    - CHANGELOG.md
+    - assets/content/refresh_questions.json
+    - assets/privacy-policy.md
+    - assets/content/ui_en.json
+    - assets/content/vocab.json
+    - assets/content/appendices.json
+    - assets/content/dictionary.json
+    - assets/content/answer_equivalences.json
+    - assets/content/answer_synonyms.json
+    - assets/content/intro.md
+    - assets/content/post.md
+    - assets/content/lessons/
+    - assets/content/texts/
+    - assets/content/word_audio.json
+    - assets/content/align/
+    - assets/content/enrichment.json
+    - assets/audio/
+    - assets/audio/words/
+    - assets/img/
+    - assets/content/languages.json
+    - assets/content/lang/ar/
+    - assets/content/lang/ar/lessons/
+    - assets/content/lang/ca/
+    - assets/content/lang/ca/lessons/
+    - assets/content/lang/cs/
+    - assets/content/lang/cs/lessons/
+    - assets/content/lang/da/
+    - assets/content/lang/da/lessons/
+    - assets/content/lang/de/
+    - assets/content/lang/de/lessons/
+    - assets/content/lang/el/
+    - assets/content/lang/el/lessons/
+    - assets/content/lang/en/
+    - assets/content/lang/en/lessons/
+    - assets/content/lang/es/
+    - assets/content/lang/es/lessons/
+    - assets/content/lang/eu/
+    - assets/content/lang/eu/lessons/
+    - assets/content/lang/fa/
+    - assets/content/lang/fa/lessons/
+    - assets/content/lang/fr/
+    - assets/content/lang/fr/lessons/
+    - assets/content/lang/ga/
+    - assets/content/lang/ga/lessons/
+    - assets/content/lang/he/
+    - assets/content/lang/he/lessons/
+    - assets/content/lang/hr/
+    - assets/content/lang/hr/lessons/
+    - assets/content/lang/hu/
+    - assets/content/lang/hu/lessons/
+    - assets/content/lang/id/
+    - assets/content/lang/id/lessons/
+    - assets/content/lang/is/
+    - assets/content/lang/is/lessons/
+    - assets/content/lang/it/
+    - assets/content/lang/it/lessons/
+    - assets/content/lang/ja/
+    - assets/content/lang/ja/lessons/
+    - assets/content/lang/ko/
+    - assets/content/lang/ko/lessons/
+    - assets/content/lang/ms/
+    - assets/content/lang/ms/lessons/
+    - assets/content/lang/nl/
+    - assets/content/lang/nl/lessons/
+    - assets/content/lang/pl/
+    - assets/content/lang/pl/lessons/
+    - assets/content/lang/pt/
+    - assets/content/lang/pt/lessons/
+    - assets/content/lang/ru/
+    - assets/content/lang/ru/lessons/
+    - assets/content/lang/sk/
+    - assets/content/lang/sk/lessons/
+    - assets/content/lang/sl/
+    - assets/content/lang/sl/lessons/
+    - assets/content/lang/sv/
+    - assets/content/lang/sv/lessons/
+    - assets/content/lang/sw/
+    - assets/content/lang/sw/lessons/
+    - assets/content/lang/th/
+    - assets/content/lang/th/lessons/
+    - assets/content/lang/tr/
+    - assets/content/lang/tr/lessons/
+    - assets/content/lang/uk/
+    - assets/content/lang/uk/lessons/
+    - assets/content/lang/vi/
+    - assets/content/lang/vi/lessons/
+    - assets/content/lang/zh/
+    - assets/content/lang/zh/lessons/
+    - assets/content/lang/zh-tw/
+    - assets/content/lang/zh-tw/lessons/
+
+  # To add assets to your application, add an assets section, like this:
+  # assets:
+  #   - images/a_dot_burr.jpeg
+  #   - images/a_dot_ham.jpeg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package

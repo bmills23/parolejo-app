@@ -1,0 +1,1205 @@
+{
+  "totalTokens": 1176,
+  "unresolvedCount": 17,
+  "unresolved": [
+    {
+      "surface": "hotelĉambro"
+    },
+    {
+      "surface": "Esperanto-lernolibro"
+    },
+    {
+      "surface": "dektaga"
+    },
+    {
+      "surface": "fariĝ"
+    },
+    {
+      "surface": "bonfarulo"
+    },
+    {
+      "surface": "ordig"
+    },
+    {
+      "surface": "malsaniĝ"
+    },
+    {
+      "surface": "sportklubo"
+    },
+    {
+      "surface": "vojaĝad"
+    },
+    {
+      "surface": "manĝotablo"
+    },
+    {
+      "surface": "malvarmum"
+    },
+    {
+      "surface": "klubestro"
+    },
+    {
+      "surface": "Sankt-Markan"
+    },
+    {
+      "surface": "Pietron"
+    },
+    {
+      "surface": "manĝilo"
+    },
+    {
+      "surface": "sanigilon"
+    },
+    {
+      "surface": "ĉevalaĉo"
+    }
+  ],
+  "contradictionCount": 125,
+  "contradictions": [
+    {
+      "surface": "Adriano",
+      "headword": "Adriano",
+      "vocabGlosses": [
+        "Adriano"
+      ],
+      "dictionaryHeadword": "Adriano",
+      "dictionaryGloss": "Adrian"
+    },
+    {
+      "surface": "Ana",
+      "headword": "Ana",
+      "vocabGlosses": [
+        "Ana"
+      ],
+      "dictionaryHeadword": "ani",
+      "dictionaryGloss": "to be a member of"
+    },
+    {
+      "surface": "Karlo",
+      "headword": "Karlo",
+      "vocabGlosses": [
+        "Karlo"
+      ],
+      "dictionaryHeadword": "Karlo",
+      "dictionaryGloss": "Charles"
+    },
+    {
+      "surface": "Maja",
+      "headword": "Maja",
+      "vocabGlosses": [
+        "Maja"
+      ],
+      "dictionaryHeadword": "Majo",
+      "dictionaryGloss": "May"
+    },
+    {
+      "surface": "Maria",
+      "headword": "Maria",
+      "vocabGlosses": [
+        "Maria"
+      ],
+      "dictionaryHeadword": "Maria",
+      "dictionaryGloss": "Mary"
+    },
+    {
+      "surface": "Marko",
+      "headword": "Marko",
+      "vocabGlosses": [
+        "Marko"
+      ],
+      "dictionaryHeadword": "Marko",
+      "dictionaryGloss": "Marcus"
+    },
+    {
+      "surface": "Petro",
+      "headword": "Petro",
+      "vocabGlosses": [
+        "Petro"
+      ],
+      "dictionaryHeadword": "Petro",
+      "dictionaryGloss": "Peter"
+    },
+    {
+      "surface": "Venecion",
+      "headword": "Venecion",
+      "vocabGlosses": [
+        "Venedig"
+      ],
+      "dictionaryHeadword": "Venecio",
+      "dictionaryGloss": "Venetia"
+    },
+    {
+      "surface": "vera",
+      "headword": "Vera",
+      "vocabGlosses": [
+        "Vera"
+      ],
+      "dictionaryHeadword": "vera",
+      "dictionaryGloss": "genuine, intrinsic, true, veritable, authentic"
+    },
+    {
+      "surface": "alia",
+      "headword": "ali",
+      "vocabGlosses": [
+        "another"
+      ],
+      "dictionaryHeadword": "al",
+      "dictionaryGloss": "at, to, toward(s)"
+    },
+    {
+      "surface": "alportis",
+      "headword": "alportis",
+      "vocabGlosses": [
+        "brought over"
+      ],
+      "dictionaryHeadword": "alporti",
+      "dictionaryGloss": "to bring, fetch, convey"
+    },
+    {
+      "surface": "alvenigas",
+      "headword": "alvenigas",
+      "vocabGlosses": [
+        "leads here"
+      ],
+      "dictionaryHeadword": "alvenigi",
+      "dictionaryGloss": "to cause someone to come"
+    },
+    {
+      "surface": "alvenis",
+      "headword": "alvenis",
+      "vocabGlosses": [
+        "came here"
+      ],
+      "dictionaryHeadword": "alveni",
+      "dictionaryGloss": "to arrive, end up, get"
+    },
+    {
+      "surface": "alvenos",
+      "headword": "alvenos",
+      "vocabGlosses": [
+        "will come here"
+      ],
+      "dictionaryHeadword": "alveni",
+      "dictionaryGloss": "to arrive, end up, get"
+    },
+    {
+      "surface": "antaŭeniris",
+      "headword": "antaŭeniris",
+      "vocabGlosses": [
+        "went ahead"
+      ],
+      "dictionaryHeadword": "antaŭeniri",
+      "dictionaryGloss": "to advance, go forward"
+    },
+    {
+      "surface": "arbaro",
+      "headword": "arbaro",
+      "vocabGlosses": [
+        "wood"
+      ],
+      "dictionaryHeadword": "arbaro",
+      "dictionaryGloss": "forest, woods"
+    },
+    {
+      "surface": "arbetoj",
+      "headword": "arbetoj",
+      "vocabGlosses": [
+        "bushes"
+      ],
+      "dictionaryHeadword": "arbeto",
+      "dictionaryGloss": "bush, shrub, little tree"
+    },
+    {
+      "surface": "bestetoj",
+      "headword": "bestetoj",
+      "vocabGlosses": [
+        "little animals"
+      ],
+      "dictionaryHeadword": "besteto",
+      "dictionaryGloss": "animalcule"
+    },
+    {
+      "surface": "bonan",
+      "headword": "bon",
+      "vocabGlosses": [
+        "good"
+      ],
+      "dictionaryHeadword": "bo",
+      "dictionaryGloss": "name of the letter B"
+    },
+    {
+      "surface": "bonvolus",
+      "headword": "bonvolus",
+      "vocabGlosses": [
+        "would you be so kind"
+      ],
+      "dictionaryHeadword": "bonvoli",
+      "dictionaryGloss": "to condescend, deign, welcome"
+    },
+    {
+      "surface": "Centoj",
+      "headword": "centoj",
+      "vocabGlosses": [
+        "hundreds"
+      ],
+      "dictionaryHeadword": "cento",
+      "dictionaryGloss": "quantity of a hundred"
+    },
+    {
+      "surface": "daŭrigis",
+      "headword": "daŭrigis",
+      "vocabGlosses": [
+        "continued"
+      ],
+      "dictionaryHeadword": "daŭrigi",
+      "dictionaryGloss": "to continue, carry on, go on, proceed with, perpetuate, resume, continue, prolong"
+    },
+    {
+      "surface": "doloriga",
+      "headword": "doloriga",
+      "vocabGlosses": [
+        "pain causing"
+      ],
+      "dictionaryHeadword": "doloriga",
+      "dictionaryGloss": "agonizing, painful"
+    },
+    {
+      "surface": "dolorige",
+      "headword": "dolorige",
+      "vocabGlosses": [
+        "pain causing"
+      ],
+      "dictionaryHeadword": "dolorige",
+      "dictionaryGloss": "painfully"
+    },
+    {
+      "surface": "domegon",
+      "headword": "domegon",
+      "vocabGlosses": [
+        "villa"
+      ],
+      "dictionaryHeadword": "domego",
+      "dictionaryGloss": "mansion"
+    },
+    {
+      "surface": "donis",
+      "headword": "don",
+      "vocabGlosses": [
+        "to give"
+      ],
+      "dictionaryHeadword": "do",
+      "dictionaryGloss": "accordingly, so, then, therefore; name of the letter D"
+    },
+    {
+      "surface": "ekkriis",
+      "headword": "ekkriis",
+      "vocabGlosses": [
+        "started screaming"
+      ],
+      "dictionaryHeadword": "ekkrii",
+      "dictionaryGloss": "to call out, cry out, exclaim, shout out"
+    },
+    {
+      "surface": "ekrigardis",
+      "headword": "ekrigardis",
+      "vocabGlosses": [
+        "started looking"
+      ],
+      "dictionaryHeadword": "ekrigardi",
+      "dictionaryGloss": "to glance (at)"
+    },
+    {
+      "surface": "eksaltis",
+      "headword": "eksaltis",
+      "vocabGlosses": [
+        "started jumping"
+      ],
+      "dictionaryHeadword": "eksalti",
+      "dictionaryGloss": "to leap, spring up, start"
+    },
+    {
+      "surface": "ekvidis",
+      "headword": "ekvidis",
+      "vocabGlosses": [
+        "started seeing"
+      ],
+      "dictionaryHeadword": "ekvidi",
+      "dictionaryGloss": "to catch sight of, perceive, spy"
+    },
+    {
+      "surface": "facilmovaj",
+      "headword": "facilmovaj",
+      "vocabGlosses": [
+        "easy-to-move"
+      ],
+      "dictionaryHeadword": "facilmova",
+      "dictionaryGloss": "agile"
+    },
+    {
+      "surface": "faligis",
+      "headword": "faligis",
+      "vocabGlosses": [
+        "ran over"
+      ],
+      "dictionaryHeadword": "faligi",
+      "dictionaryGloss": "to drop, overthrow, fell, knock down, make fall"
+    },
+    {
+      "surface": "faras",
+      "headword": "far",
+      "vocabGlosses": [
+        "to do"
+      ],
+      "dictionaryHeadword": "far",
+      "dictionaryGloss": "by (in passive constructions)"
+    },
+    {
+      "surface": "foje",
+      "headword": "foj",
+      "vocabGlosses": [
+        "occasion",
+        "time"
+      ],
+      "dictionaryHeadword": "fo",
+      "dictionaryGloss": "name of the letter F"
+    },
+    {
+      "surface": "fuŝparolis",
+      "headword": "fuŝparolis",
+      "vocabGlosses": [
+        "spoke wrongly"
+      ],
+      "dictionaryHeadword": "fuŝparoli",
+      "dictionaryGloss": "to misspeak"
+    },
+    {
+      "surface": "gondolisto",
+      "headword": "gondolisto",
+      "vocabGlosses": [
+        "gondolist"
+      ],
+      "dictionaryHeadword": "gondolisto",
+      "dictionaryGloss": "gondolier"
+    },
+    {
+      "surface": "gondolistoj",
+      "headword": "gondolistoj",
+      "vocabGlosses": [
+        "gondolists"
+      ],
+      "dictionaryHeadword": "gondolisto",
+      "dictionaryGloss": "gondolier"
+    },
+    {
+      "surface": "grandula",
+      "headword": "grandula",
+      "vocabGlosses": [
+        "giant"
+      ],
+      "dictionaryHeadword": "grandula",
+      "dictionaryGloss": "suitable for a large person"
+    },
+    {
+      "surface": "haltigis",
+      "headword": "haltigis",
+      "vocabGlosses": [
+        "stopped"
+      ],
+      "dictionaryHeadword": "haltigi",
+      "dictionaryGloss": "to (bring to a) halt, make stop, check, restrain, curb, repress"
+    },
+    {
+      "surface": "homformo",
+      "headword": "homformo",
+      "vocabGlosses": [
+        "form of a person"
+      ],
+      "dictionaryHeadword": "homforma",
+      "dictionaryGloss": "man-shaped, hominoid"
+    },
+    {
+      "surface": "hommulton",
+      "headword": "hommulton",
+      "vocabGlosses": [
+        "crowd"
+      ],
+      "dictionaryHeadword": "hommulto",
+      "dictionaryGloss": "mass of people"
+    },
+    {
+      "surface": "ideoj",
+      "headword": "ide",
+      "vocabGlosses": [
+        "idea"
+      ],
+      "dictionaryHeadword": "Ido",
+      "dictionaryGloss": "Ido (constructed language derived from Esperanto)"
+    },
+    {
+      "surface": "ideoriĉan",
+      "headword": "ideoriĉan",
+      "vocabGlosses": [
+        "imaginative"
+      ],
+      "dictionaryHeadword": "ideoriĉa",
+      "dictionaryGloss": "full of ideas"
+    },
+    {
+      "surface": "iron",
+      "headword": "iron",
+      "vocabGlosses": [
+        "walk"
+      ],
+      "dictionaryHeadword": "iro",
+      "dictionaryGloss": "course, operation, run"
+    },
+    {
+      "surface": "Italio",
+      "headword": "itali",
+      "vocabGlosses": [
+        "Italy"
+      ],
+      "dictionaryHeadword": "Italo",
+      "dictionaryGloss": "Italian"
+    },
+    {
+      "surface": "junulino",
+      "headword": "junulino",
+      "vocabGlosses": [
+        "female youngster"
+      ],
+      "dictionaryHeadword": "junulino",
+      "dictionaryGloss": "young woman, girl, gal"
+    },
+    {
+      "surface": "junulinoj",
+      "headword": "junulinoj",
+      "vocabGlosses": [
+        "female youngsters"
+      ],
+      "dictionaryHeadword": "junulino",
+      "dictionaryGloss": "young woman, girl, gal"
+    },
+    {
+      "surface": "junulinon",
+      "headword": "junulinon",
+      "vocabGlosses": [
+        "female youngster"
+      ],
+      "dictionaryHeadword": "junulino",
+      "dictionaryGloss": "young woman, girl, gal"
+    },
+    {
+      "surface": "Junuloj",
+      "headword": "junuloj",
+      "vocabGlosses": [
+        "youngsters"
+      ],
+      "dictionaryHeadword": "junulo",
+      "dictionaryGloss": "lad, young person, youngster, youth, young man"
+    },
+    {
+      "surface": "ke",
+      "headword": "ke",
+      "vocabGlosses": [
+        "that"
+      ],
+      "dictionaryHeadword": "KE",
+      "dictionaryGloss": "CE (Common Era)"
+    },
+    {
+      "surface": "Kio",
+      "headword": "kio",
+      "vocabGlosses": [
+        "what"
+      ],
+      "dictionaryHeadword": "kio",
+      "dictionaryGloss": "that, which"
+    },
+    {
+      "surface": "klarigis",
+      "headword": "klarigis",
+      "vocabGlosses": [
+        "explained"
+      ],
+      "dictionaryHeadword": "klarigi",
+      "dictionaryGloss": "to account for, clarify, explain, elucidate, make clear"
+    },
+    {
+      "surface": "konas",
+      "headword": "kon",
+      "vocabGlosses": [
+        "to know"
+      ],
+      "dictionaryHeadword": "ko",
+      "dictionaryGloss": "name of the letter K"
+    },
+    {
+      "surface": "kunmanĝos",
+      "headword": "kunmanĝos",
+      "vocabGlosses": [
+        "will eat together"
+      ],
+      "dictionaryHeadword": "kunmanĝi",
+      "dictionaryGloss": "to mess"
+    },
+    {
+      "surface": "kunvenas",
+      "headword": "kunvenas",
+      "vocabGlosses": [
+        "come together"
+      ],
+      "dictionaryHeadword": "kunveni",
+      "dictionaryGloss": "to assemble, congregate, gather, meet"
+    },
+    {
+      "surface": "lernanto",
+      "headword": "lernanto",
+      "vocabGlosses": [
+        "learner",
+        "student"
+      ],
+      "dictionaryHeadword": "lernanto",
+      "dictionaryGloss": "apprentice, scholar, pupil"
+    },
+    {
+      "surface": "lernolibroj",
+      "headword": "lernolibroj",
+      "vocabGlosses": [
+        "schoolbooks"
+      ],
+      "dictionaryHeadword": "lernolibro",
+      "dictionaryGloss": "manual, textbook"
+    },
+    {
+      "surface": "leteroj",
+      "headword": "leteroj",
+      "vocabGlosses": [
+        "letters"
+      ],
+      "dictionaryHeadword": "letero",
+      "dictionaryGloss": "epistle, letter, missive"
+    },
+    {
+      "surface": "libroj",
+      "headword": "libroj",
+      "vocabGlosses": [
+        "books"
+      ],
+      "dictionaryHeadword": "libro",
+      "dictionaryGloss": "book"
+    },
+    {
+      "surface": "lumigis",
+      "headword": "lumigis",
+      "vocabGlosses": [
+        "lightened up",
+        "flashed up"
+      ],
+      "dictionaryHeadword": "lumigi",
+      "dictionaryGloss": "to illuminate, light"
+    },
+    {
+      "surface": "malbona",
+      "headword": "malbono",
+      "vocabGlosses": [
+        "bad"
+      ],
+      "dictionaryHeadword": "malbono",
+      "dictionaryGloss": "ill"
+    },
+    {
+      "surface": "malfacila",
+      "headword": "malfacile",
+      "vocabGlosses": [
+        "difficult"
+      ],
+      "dictionaryHeadword": "malfacile",
+      "dictionaryGloss": "hardly, not easily, with difficulty"
+    },
+    {
+      "surface": "malforte",
+      "headword": "malforte",
+      "vocabGlosses": [
+        "weak"
+      ],
+      "dictionaryHeadword": "malforte",
+      "dictionaryGloss": "lightly, weakly"
+    },
+    {
+      "surface": "malhelpis",
+      "headword": "malhelpis",
+      "vocabGlosses": [
+        "hindered"
+      ],
+      "dictionaryHeadword": "malhelpi",
+      "dictionaryGloss": "to bar, hinder, inhibit, prevent, conflict with, counteract, deter, frustrate, detain, hamper, thwart, impede"
+    },
+    {
+      "surface": "Malinterese",
+      "headword": "malinterese",
+      "vocabGlosses": [
+        "uninteresting"
+      ],
+      "dictionaryHeadword": "malinterese",
+      "dictionaryGloss": "uninterestingly"
+    },
+    {
+      "surface": "mallaŭte",
+      "headword": "mallaŭte",
+      "vocabGlosses": [
+        "quiet"
+      ],
+      "dictionaryHeadword": "mallaŭte",
+      "dictionaryGloss": "softly"
+    },
+    {
+      "surface": "malmulte",
+      "headword": "malmulte",
+      "vocabGlosses": [
+        "few"
+      ],
+      "dictionaryHeadword": "malmulte",
+      "dictionaryGloss": "little, not much"
+    },
+    {
+      "surface": "malplaĉa",
+      "headword": "malplaĉa",
+      "vocabGlosses": [
+        "uncomfortable"
+      ],
+      "dictionaryHeadword": "malplaĉa",
+      "dictionaryGloss": "nasty, unpleasant"
+    },
+    {
+      "surface": "malplaĉan",
+      "headword": "malplaĉan",
+      "vocabGlosses": [
+        "uncomfortable"
+      ],
+      "dictionaryHeadword": "malplaĉa",
+      "dictionaryGloss": "nasty, unpleasant"
+    },
+    {
+      "surface": "malsaniĝis",
+      "headword": "malsaniĝis",
+      "vocabGlosses": [
+        "got sick"
+      ],
+      "dictionaryHeadword": "malsaniĝi",
+      "dictionaryGloss": "to be taken ill, fall ill, sicken"
+    },
+    {
+      "surface": "malsukcesa",
+      "headword": "malsukcesa",
+      "vocabGlosses": [
+        "unsuccessful"
+      ],
+      "dictionaryHeadword": "malsukcesa",
+      "dictionaryGloss": "abortive"
+    },
+    {
+      "surface": "malŝatas",
+      "headword": "malŝatas",
+      "vocabGlosses": [
+        "doesn't like"
+      ],
+      "dictionaryHeadword": "malŝati",
+      "dictionaryGloss": "to disdain, dislike"
+    },
+    {
+      "surface": "malŝatis",
+      "headword": "malŝatis",
+      "vocabGlosses": [
+        "didn't like"
+      ],
+      "dictionaryHeadword": "malŝati",
+      "dictionaryGloss": "to disdain, dislike"
+    },
+    {
+      "surface": "mano",
+      "headword": "man",
+      "vocabGlosses": [
+        "hand"
+      ],
+      "dictionaryHeadword": "MA",
+      "dictionaryGloss": "Membro-Abonanto"
+    },
+    {
+      "surface": "maristoj",
+      "headword": "maristoj",
+      "vocabGlosses": [
+        "seamen"
+      ],
+      "dictionaryHeadword": "maristo",
+      "dictionaryGloss": "mariner, sailor, seaman"
+    },
+    {
+      "surface": "matene",
+      "headword": "maten",
+      "vocabGlosses": [
+        "morning"
+      ],
+      "dictionaryHeadword": "mati",
+      "dictionaryGloss": "to checkmate"
+    },
+    {
+      "surface": "militistoj",
+      "headword": "militistoj",
+      "vocabGlosses": [
+        "soldiers"
+      ],
+      "dictionaryHeadword": "militisto",
+      "dictionaryGloss": "military man, warrior"
+    },
+    {
+      "surface": "monon",
+      "headword": "mon",
+      "vocabGlosses": [
+        "money"
+      ],
+      "dictionaryHeadword": "mo",
+      "dictionaryGloss": "name of the letter M"
+    },
+    {
+      "surface": "monerojn",
+      "headword": "monerojn",
+      "vocabGlosses": [
+        "coins"
+      ],
+      "dictionaryHeadword": "monero",
+      "dictionaryGloss": "coin"
+    },
+    {
+      "surface": "morgaŭan",
+      "headword": "morgaŭan",
+      "vocabGlosses": [
+        "tomorrow's"
+      ],
+      "dictionaryHeadword": "morgaŭa",
+      "dictionaryGloss": "of tomorrow"
+    },
+    {
+      "surface": "moviĝis",
+      "headword": "moviĝis",
+      "vocabGlosses": [
+        "moved"
+      ],
+      "dictionaryHeadword": "moviĝi",
+      "dictionaryGloss": "to (make) move"
+    },
+    {
+      "surface": "nehoma",
+      "headword": "nehoma",
+      "vocabGlosses": [
+        "non-human"
+      ],
+      "dictionaryHeadword": "nehoma",
+      "dictionaryGloss": "inhuman"
+    },
+    {
+      "surface": "neinteresaj",
+      "headword": "neinteresaj",
+      "vocabGlosses": [
+        "uninteresting"
+      ],
+      "dictionaryHeadword": "neintereso",
+      "dictionaryGloss": "disinterest, lack of interest"
+    },
+    {
+      "surface": "paperoj",
+      "headword": "paperoj",
+      "vocabGlosses": [
+        "papers"
+      ],
+      "dictionaryHeadword": "papero",
+      "dictionaryGloss": "(piece of) paper"
+    },
+    {
+      "surface": "paperojn",
+      "headword": "paperojn",
+      "vocabGlosses": [
+        "papers"
+      ],
+      "dictionaryHeadword": "papero",
+      "dictionaryGloss": "(piece of) paper"
+    },
+    {
+      "surface": "paperujon",
+      "headword": "paperujon",
+      "vocabGlosses": [
+        "wastebasket"
+      ],
+      "dictionaryHeadword": "paperujo",
+      "dictionaryGloss": "file, folder, portfolio"
+    },
+    {
+      "surface": "pasigos",
+      "headword": "pasigos",
+      "vocabGlosses": [
+        "will spend"
+      ],
+      "dictionaryHeadword": "pasigi",
+      "dictionaryGloss": "to cause to pass, make pass by"
+    },
+    {
+      "surface": "perdigis",
+      "headword": "perdigis",
+      "vocabGlosses": [
+        "withdrew"
+      ],
+      "dictionaryHeadword": "perdigi",
+      "dictionaryGloss": "to cause to lose, make to lose"
+    },
+    {
+      "surface": "persono",
+      "headword": "person",
+      "vocabGlosses": [
+        "person"
+      ],
+      "dictionaryHeadword": "perso",
+      "dictionaryGloss": "Persian"
+    },
+    {
+      "surface": "Planoj",
+      "headword": "plan",
+      "vocabGlosses": [
+        "to plan"
+      ],
+      "dictionaryHeadword": "pli",
+      "dictionaryGloss": "more"
+    },
+    {
+      "surface": "plena",
+      "headword": "plen",
+      "vocabGlosses": [
+        "full"
+      ],
+      "dictionaryHeadword": "pli",
+      "dictionaryGloss": "more"
+    },
+    {
+      "surface": "plenigadis",
+      "headword": "plenigadis",
+      "vocabGlosses": [
+        "filled"
+      ],
+      "dictionaryHeadword": "plenigadi",
+      "dictionaryGloss": "to cause completion, make full"
+    },
+    {
+      "surface": "plenumis",
+      "headword": "plenumis",
+      "vocabGlosses": [
+        "fulfilled"
+      ],
+      "dictionaryHeadword": "plenumi",
+      "dictionaryGloss": "to accomplish, achieve, keep, observe, perform, fulfill, abide by, execute"
+    },
+    {
+      "surface": "plibeligis",
+      "headword": "plibeligis",
+      "vocabGlosses": [
+        "beautified"
+      ],
+      "dictionaryHeadword": "plibeligi",
+      "dictionaryGloss": "to embellish"
+    },
+    {
+      "surface": "prenis",
+      "headword": "pren",
+      "vocabGlosses": [
+        "to take"
+      ],
+      "dictionaryHeadword": "pri",
+      "dictionaryGloss": "about, concerning, upon, on"
+    },
+    {
+      "surface": "Rapidege",
+      "headword": "rapidege",
+      "vocabGlosses": [
+        "very quickly"
+      ],
+      "dictionaryHeadword": "rapidege",
+      "dictionaryGloss": "most speedily, at considerable speed"
+    },
+    {
+      "surface": "repaciĝon",
+      "headword": "repaciĝon",
+      "vocabGlosses": [
+        "reliberation"
+      ],
+      "dictionaryHeadword": "repaciĝo",
+      "dictionaryGloss": "repacification"
+    },
+    {
+      "surface": "revido",
+      "headword": "revido",
+      "vocabGlosses": [
+        "goodbye"
+      ],
+      "dictionaryHeadword": "revido",
+      "dictionaryGloss": "seeing again"
+    },
+    {
+      "surface": "ridetis",
+      "headword": "ridetis",
+      "vocabGlosses": [
+        "smiled"
+      ],
+      "dictionaryHeadword": "rideti",
+      "dictionaryGloss": "to smile"
+    },
+    {
+      "surface": "Saluton",
+      "headword": "saluton",
+      "vocabGlosses": [
+        "hello"
+      ],
+      "dictionaryHeadword": "saluto",
+      "dictionaryGloss": "bow, greeting, salutation, salute, login"
+    },
+    {
+      "surface": "semajnon",
+      "headword": "semajn",
+      "vocabGlosses": [
+        "week"
+      ],
+      "dictionaryHeadword": "sema",
+      "dictionaryGloss": "seminal"
+    },
+    {
+      "surface": "senbrue",
+      "headword": "senbrue",
+      "vocabGlosses": [
+        "silently"
+      ],
+      "dictionaryHeadword": "senbrue",
+      "dictionaryGloss": "noiselessly, quietly, without noise, soundlessly"
+    },
+    {
+      "surface": "Seninterese",
+      "headword": "seninterese",
+      "vocabGlosses": [
+        "disinterested"
+      ],
+      "dictionaryHeadword": "seninterese",
+      "dictionaryGloss": "uninterestingly, without interest"
+    },
+    {
+      "surface": "sensukcese",
+      "headword": "sensukcese",
+      "vocabGlosses": [
+        "without success"
+      ],
+      "dictionaryHeadword": "sensukcese",
+      "dictionaryGloss": "unsuccessfully"
+    },
+    {
+      "surface": "sinjorinoj",
+      "headword": "sinjorinoj",
+      "vocabGlosses": [
+        "ladies"
+      ],
+      "dictionaryHeadword": "sinjorinoj",
+      "dictionaryGloss": "Mmes., Mesdames"
+    },
+    {
+      "surface": "skribotablo",
+      "headword": "skribotablo",
+      "vocabGlosses": [
+        "desk"
+      ],
+      "dictionaryHeadword": "skribotablo",
+      "dictionaryGloss": "writing table"
+    },
+    {
+      "surface": "sonis",
+      "headword": "son",
+      "vocabGlosses": [
+        "to sound"
+      ],
+      "dictionaryHeadword": "so",
+      "dictionaryGloss": "name of the letter S"
+    },
+    {
+      "surface": "supren",
+      "headword": "supren",
+      "vocabGlosses": [
+        "upward"
+      ],
+      "dictionaryHeadword": "supren",
+      "dictionaryGloss": "above, up, uphill, upwards, upstairs"
+    },
+    {
+      "surface": "surlokan",
+      "headword": "surlokan",
+      "vocabGlosses": [
+        "at this place"
+      ],
+      "dictionaryHeadword": "surloka",
+      "dictionaryGloss": "on location, upon the spot, on site"
+    },
+    {
+      "surface": "teroristoj",
+      "headword": "teroristoj",
+      "vocabGlosses": [
+        "terrorists"
+      ],
+      "dictionaryHeadword": "teroristo",
+      "dictionaryGloss": "terrorist"
+    },
+    {
+      "surface": "tone",
+      "headword": "ton",
+      "vocabGlosses": [
+        "tone"
+      ],
+      "dictionaryHeadword": "to",
+      "dictionaryGloss": "name of the letter T"
+    },
+    {
+      "surface": "travivaĵo",
+      "headword": "travivaĵo",
+      "vocabGlosses": [
+        "adventure"
+      ],
+      "dictionaryHeadword": "travivaĵo",
+      "dictionaryGloss": "experience"
+    },
+    {
+      "surface": "troviĝis",
+      "headword": "troviĝis",
+      "vocabGlosses": [
+        "was situated"
+      ],
+      "dictionaryHeadword": "troviĝi",
+      "dictionaryGloss": "to be found, be located, find oneself"
+    },
+    {
+      "surface": "venis",
+      "headword": "ven",
+      "vocabGlosses": [
+        "come"
+      ],
+      "dictionaryHeadword": "ve",
+      "dictionaryGloss": "interjection of complaint or menace"
+    },
+    {
+      "surface": "Vendisto",
+      "headword": "vendisto",
+      "vocabGlosses": [
+        "clerk"
+      ],
+      "dictionaryHeadword": "vendisto",
+      "dictionaryGloss": "salesman, vendor"
+    },
+    {
+      "surface": "veturado",
+      "headword": "veturado",
+      "vocabGlosses": [
+        "drive",
+        "tour"
+      ],
+      "dictionaryHeadword": "veturado",
+      "dictionaryGloss": "traveling, journeying"
+    },
+    {
+      "surface": "vin",
+      "headword": "vin",
+      "vocabGlosses": [
+        "wine"
+      ],
+      "dictionaryHeadword": "vi",
+      "dictionaryGloss": "you"
+    },
+    {
+      "surface": "vojaĝantoj",
+      "headword": "vojaĝantoj",
+      "vocabGlosses": [
+        "travellers"
+      ],
+      "dictionaryHeadword": "vojaĝanto",
+      "dictionaryGloss": "passenger, traveler, voyager"
+    },
+    {
+      "surface": "ĉambristoj",
+      "headword": "ĉambristoj",
+      "vocabGlosses": [
+        "chambermaids"
+      ],
+      "dictionaryHeadword": "ĉambristo",
+      "dictionaryGloss": "man-servant, servant, valet"
+    },
+    {
+      "surface": "ĉi",
+      "headword": "ĉi",
+      "vocabGlosses": [
+        "this"
+      ],
+      "dictionaryHeadword": "ĉi",
+      "dictionaryGloss": "here (denotes proximity)"
+    },
+    {
+      "surface": "ĉirkaŭaĵo",
+      "headword": "ĉirkaŭaĵo",
+      "vocabGlosses": [
+        "surrounding"
+      ],
+      "dictionaryHeadword": "ĉirkaŭaĵo",
+      "dictionaryGloss": "environment, environs, surroundings, neighborhood, outskirts, surroundings"
+    },
+    {
+      "surface": "Ĝino",
+      "headword": "Ĝino",
+      "vocabGlosses": [
+        "Ĝino"
+      ],
+      "dictionaryHeadword": "ĝino",
+      "dictionaryGloss": "gin (drink)"
+    },
+    {
+      "surface": "ĝenon",
+      "headword": "ĝenon",
+      "vocabGlosses": [
+        "disturbance"
+      ],
+      "dictionaryHeadword": "ĝeno",
+      "dictionaryGloss": "nuisance, inconvenience, trouble"
+    },
+    {
+      "surface": "ĝoje",
+      "headword": "ĝoj",
+      "vocabGlosses": [
+        "glad"
+      ],
+      "dictionaryHeadword": "ĝo",
+      "dictionaryGloss": "name of the letter Ĝ"
+    },
+    {
+      "surface": "ŝipkuron",
+      "headword": "ŝipkuron",
+      "vocabGlosses": [
+        "ship race"
+      ],
+      "dictionaryHeadword": "ŝipkuro",
+      "dictionaryGloss": "regatta"
+    }
+  ],
+  "espdicVetting": {
+    "totalEntries": 63802,
+    "skippedCommentOrBlankCount": 2,
+    "malformedLineCount": 1,
+    "malformedLines": [
+      "netuŝeblulo ; untouchable (person)"
+    ],
+    "emptyGlossCount": 0,
+    "duplicateMergeCount": 92,
+    "headwordCharsetOutlierCount": 0,
+    "headwordCharsetOutliers": [],
+    "xSystemLeftoverSuspectCount": 0,
+    "xSystemLeftoverSuspects": [],
+    "glossesLongerThan500CharsCount": 0,
+    "glossesLongerThan500Chars": []
+  }
+}

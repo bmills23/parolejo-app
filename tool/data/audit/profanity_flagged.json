@@ -1,0 +1,610 @@
+{
+  "flaggedCount": 121,
+  "flags": [
+    {
+      "headword": "antaŭtitolo",
+      "gloss": "bastard title, half-title",
+      "reason": "english:bastard"
+    },
+    {
+      "headword": "bastarda",
+      "gloss": "bastard",
+      "reason": "english:bastard"
+    },
+    {
+      "headword": "bastardo",
+      "gloss": "bastard",
+      "reason": "english:bastard"
+    },
+    {
+      "headword": "melitido",
+      "gloss": "bastard balm",
+      "reason": "english:bastard"
+    },
+    {
+      "headword": "tezio",
+      "gloss": "bastard toadflax",
+      "reason": "english:bastard"
+    },
+    {
+      "headword": "drenkrano",
+      "gloss": "drain cock",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "duelbirdo",
+      "gloss": "fighting cock, gamecock, ruff",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "kapono",
+      "gloss": "capon, castrated cock, castrato, eunuch",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "kokeriki",
+      "gloss": "to cock-a-doodle-doo, crow",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "kokeriko",
+      "gloss": "cock-a-doodle-doo, crow",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "koko",
+      "gloss": "chicken, fowl, cock, rooster",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "krano",
+      "gloss": "cock, faucet, tap, spigot",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "kresto",
+      "gloss": "(cock’s) comb, (mountain) ridge, crest",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "virkoko",
+      "gloss": "cock, rooster",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "virkolombo",
+      "gloss": "cock-pigeon",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "virpasero",
+      "gloss": "cock-sparrow",
+      "reason": "english:cock"
+    },
+    {
+      "headword": "lacegigi",
+      "gloss": "to fag out, jade, overdrive, override",
+      "reason": "english:fag"
+    },
+    {
+      "headword": "forrabo",
+      "gloss": "abduction, rape",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "kolzo",
+      "gloss": "colza, winter rape",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "perforte amori",
+      "gloss": "to rape",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "seksatenci",
+      "gloss": "to rape (sexual attack)",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "seksatenco",
+      "gloss": "rape (sexual attack)",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "seksperforti",
+      "gloss": "to rape",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "seksperforto",
+      "gloss": "rape (sexual attack)",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "stupro",
+      "gloss": "ravishment, rape, violation",
+      "reason": "english:rape"
+    },
+    {
+      "headword": "seksatencinto",
+      "gloss": "rapist",
+      "reason": "english:rapist"
+    },
+    {
+      "headword": "feka",
+      "gloss": "fecal",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekado",
+      "gloss": "defecation",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekaĵo",
+      "gloss": "excrement, dung, feces",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekaĵputo",
+      "gloss": "cesspit, cesspool",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekegala",
+      "gloss": "not making a damn bit of difference",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "feki",
+      "gloss": "to defecate",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "feko",
+      "gloss": "excrement, defecation",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekopelvo",
+      "gloss": "bed pan",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fektema",
+      "gloss": "affected",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekunda",
+      "gloss": "fertile",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekundeco",
+      "gloss": "fertility",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekundigi",
+      "gloss": "to fertilize",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fekundigo",
+      "gloss": "fertilization",
+      "reason": "esperanto-root:fek"
+    },
+    {
+      "headword": "fikampanjo",
+      "gloss": "agitation",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikario",
+      "gloss": "lesser celandine",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikcia",
+      "gloss": "fictional, fictitious",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikcie",
+      "gloss": "fictionally, fictitiously",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikcio",
+      "gloss": "fiction",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikomerci",
+      "gloss": "to traffic",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikomercisto",
+      "gloss": "trafficker",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikomerco",
+      "gloss": "traffic",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikopii",
+      "gloss": "to crib",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksa",
+      "gloss": "fixed",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksa memorilo",
+      "gloss": "read-only store",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksa memoro",
+      "gloss": "read-only memory, ROM",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksa punkto",
+      "gloss": "fixed point",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksa tarifo",
+      "gloss": "flat fee",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksado",
+      "gloss": "setting",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksaj klavoj",
+      "gloss": "sticky keys",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksbano",
+      "gloss": "fixing agent",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikseco",
+      "gloss": "fixity",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksgranda",
+      "gloss": "fixed-size",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksgranda virtuala disko",
+      "gloss": "fixed-size virtual hard disk",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksi",
+      "gloss": "to attach, determine, fasten, fix, affix, make fast, secure, freeze, latch",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksi fenestron",
+      "gloss": "to freeze a window",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksi panelojn",
+      "gloss": "to freeze panes",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksi ĝisrandigon",
+      "gloss": "to align",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksilo",
+      "gloss": "fixer",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita",
+      "gloss": "fixed",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita alto",
+      "gloss": "fixed height",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita diskilo",
+      "gloss": "hard disk drive",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita disko",
+      "gloss": "fixed disk, hard disk",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita dosierlokigo",
+      "gloss": "fixed file location",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita enhavo",
+      "gloss": "fixed content",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita pozicio",
+      "gloss": "fixed position",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita programo",
+      "gloss": "firmware",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita punkto",
+      "gloss": "fixed-point",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita valoro",
+      "gloss": "fixed value",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksita versio",
+      "gloss": "fixed version",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksiĝema reĝimklavo",
+      "gloss": "locking escape",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksiĝema ĉeflitera registrum",
+      "gloss": "caps lock",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksiĝema ĉeflitera registrumo",
+      "gloss": "caps lock",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksiĝi",
+      "gloss": "to attach, be stranded, stick",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksiĝo",
+      "gloss": "adhesion",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikskoma",
+      "gloss": "fixed-point",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikskuvo",
+      "gloss": "fixing tank",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikslarĝa",
+      "gloss": "fixed-width",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikslarĝa tekstodosiero",
+      "gloss": "fixed-width text file",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikslonga",
+      "gloss": "fixed-length",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikslonga spaceto",
+      "gloss": "hard space",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikso",
+      "gloss": "fixing",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksprogramo",
+      "gloss": "firmware",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikspunkta",
+      "gloss": "fixed-point",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikspunkta nombro",
+      "gloss": "fixed-point number",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikspunkta prezento",
+      "gloss": "fixed-point representation",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksrigardi",
+      "gloss": "to gaze",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiksrigardo",
+      "gloss": "stare",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikssignara reĝimo",
+      "gloss": "text mode",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikstempo",
+      "gloss": "deadline",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiktiva",
+      "gloss": "fictitious",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fiktive",
+      "gloss": "fictitiously",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikuso",
+      "gloss": "banyan",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "fikutimo",
+      "gloss": "vice",
+      "reason": "esperanto-root:fik"
+    },
+    {
+      "headword": "kakaarbo",
+      "gloss": "cocoa tree",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakao",
+      "gloss": "cocoa",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakaoarbo",
+      "gloss": "cocoa tree",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakapulvoro",
+      "gloss": "cocoa powder",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakatuo",
+      "gloss": "cockatoo",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakaujo",
+      "gloss": "cocoa tree",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakemono",
+      "gloss": "kakemono",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakia",
+      "gloss": "khaki",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakio",
+      "gloss": "khaki",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakodemono",
+      "gloss": "cacodemon",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakofonia",
+      "gloss": "cacophonous",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakofonio",
+      "gloss": "cacophony",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "kakto",
+      "gloss": "cactus",
+      "reason": "esperanto-root:kak"
+    },
+    {
+      "headword": "pisi",
+      "gloss": "to urinate",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pispoto",
+      "gloss": "chamber pot, toilet",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pistako",
+      "gloss": "pistachio",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pistakujo",
+      "gloss": "pistachio",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pistaĵo",
+      "gloss": "purée",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pisti",
+      "gloss": "to crush, pound, grind",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pistilo",
+      "gloss": "pestle",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pistolo",
+      "gloss": "pistol, spray gun",
+      "reason": "esperanto-root:pis"
+    },
+    {
+      "headword": "pistujo",
+      "gloss": "mortar",
+      "reason": "esperanto-root:pis"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Flutter
+/build/
+.dart_tool/
+.flutter-plugins*
+.packages
+android/.gradle/
+*.iml
+.idea/
+.swarm/
+.align_venv/
+tool/align_work/
+.superpowers/
+
+# Android signing (never commit signing keys or passwords)
+android/key.properties
+*.jks
+*.keystore
+__pycache__/
