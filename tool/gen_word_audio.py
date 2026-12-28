@@ -31,7 +31,7 @@ SR = 44100
 PEAK = 0.7
 # Same room as WordTimings.clip in the app: some pause, never a neighbour.
 LEAD_IN_MS, TAIL_MS = 30, 120
-# Mr Pipelbom's drunken stammering in lesson 12: good theatre, bad examples.
+# Mr Pipelbom stammering at the police in lesson 12: good theatre, bad examples.
 STAMMER = {(12, i) for i in (*range(343, 347), *range(361, 364), *range(394, 400))}
 
 

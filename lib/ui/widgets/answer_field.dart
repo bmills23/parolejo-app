@@ -102,6 +102,12 @@ class _AnswerFieldState extends State<AnswerField> {
           _correct ? Icons.check : Icons.close,
           color: _correct ? Colors.green : Colors.red,
           size: 18,
+          // An empty field shows the cross too, but is not called wrong.
+          semanticLabel: widget.controller.text.trim().isEmpty
+              ? null
+              : _correct
+              ? 'right'
+              : 'wrong',
         ),
         suffixIconConstraints: const BoxConstraints(
           minWidth: 30,
@@ -121,10 +127,16 @@ class _AnswerFieldState extends State<AnswerField> {
     }
 
     // Otherwise size to the typed text so the whole answer stays visible,
-    // between the min [width] and [maxWidth].
+    // between the min [width] and [maxWidth]. Measured in the style TextField
+    // draws with: the theme's font and letter spacing under _kFieldStyle, at
+    // the user's text size.
     final textPainter = TextPainter(
-      text: TextSpan(text: widget.controller.text, style: _kFieldStyle),
+      text: TextSpan(
+        text: widget.controller.text,
+        style: Theme.of(context).textTheme.bodyLarge?.merge(_kFieldStyle),
+      ),
       textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,
     )..layout();
     final fieldWidth = (textPainter.width + _kChrome)

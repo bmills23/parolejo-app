@@ -30,6 +30,9 @@ final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 /// builds show only approved ones.
 final showUnreviewedProvider = Provider<bool>((ref) => !kReleaseMode);
 
+/// Developer-only tools (the test reminder). Never shown in release builds.
+final showDevToolsProvider = Provider<bool>((ref) => !kReleaseMode);
+
 final refreshQuestionsSourceProvider = FutureProvider<String>(
   (ref) => rootBundle.loadString('assets/content/refresh_questions.json'),
 );
@@ -62,6 +65,16 @@ final reminderStateProvider = FutureProvider<ReminderState>(
   (ref) => ref.read(reviewStoreProvider).reminder(),
 );
 
+/// Whether the phone lets the app notify. Read again on every reschedule, so
+/// also when the app resumes.
+final notificationsAllowedProvider = FutureProvider<bool>(
+  (ref) => ref.read(reminderSchedulerProvider).notificationsAllowed(),
+);
+
+/// Shown wherever reminders cannot work because the phone blocks them.
+const remindersBlockedMessage =
+    'Reminders blocked. Allow them in phone settings.';
+
 /// Changes that touch lesson progress, the review schedule and reminders.
 class RefreshController {
   RefreshController(this.ref);
@@ -91,6 +104,9 @@ class RefreshController {
   /// learner never asked (someone who finished lessons before 0.7.0).
   Future<void> afterRefresh({Future<bool> Function()? askReminders}) async {
     if (askReminders != null) await _offerReminders(askReminders);
+    // The reminder this answers may still be showing; scheduling the next one
+    // would leave it there.
+    await ref.read(reminderSchedulerProvider).cancel();
     await reschedule();
   }
 
@@ -107,10 +123,9 @@ class RefreshController {
     );
   }
 
-  /// Turns reminders back on after they paused for being ignored.
-  Future<void> resumeReminders() async {
-    await setRemindersEnabled(true);
-  }
+  /// Turns reminders back on after they paused for being ignored; false when
+  /// the system refused permission.
+  Future<bool> resumeReminders() => setRemindersEnabled(true);
 
   /// Turns reminders on or off; false when the system refused permission.
   Future<bool> setRemindersEnabled(bool on) async {
@@ -126,19 +141,60 @@ class RefreshController {
 
   Future<void> setReminderTime(int minutesOfDay) async {
     final r = await _store.reminder();
-    await _store.saveReminder(r.copyWith(minutesOfDay: minutesOfDay));
+    await _store.saveReminder(
+      r.copyWith(
+        minutesOfDay: minutesOfDay,
+        // The new time replaces a reminder that is running late.
+        clearLastScheduledAt: r.inGrace(ref.read(clockProvider)()),
+      ),
+    );
     await reschedule();
   }
 
+  /// Development builds only: a reminder for the earliest finished lesson in
+  /// one minute, to check delivery and taps without waiting a day. False when
+  /// no lesson is done. The next reschedule (on resume) replaces it.
+  Future<bool> sendTestReminder() async {
+    final done = [
+      for (final s in (await _store.all()).values)
+        if (s.doneAt != null) s.lesson,
+    ]..sort();
+    if (done.isEmpty) return false;
+    final n = done.first;
+    final lesson = await ref.read(lessonProvider(n).future);
+    await ref
+        .read(reminderSchedulerProvider)
+        .schedule(
+          at: ref.read(clockProvider)().add(const Duration(minutes: 1)),
+          lesson: n,
+          title: 'Refresh · $n. ${lesson.titleText}',
+          body: reminderLine(lesson),
+          picture: await _picture(n),
+        );
+    return true;
+  }
+
   /// Replaces the pending reminder with the one the schedule calls for now.
+  /// While the phone blocks notifications there is none, and one that could not
+  /// be shown was not ignored.
   Future<void> reschedule() async {
     final scheduler = ref.read(reminderSchedulerProvider);
-    final plan = planReminder(
-      state: await _store.reminder(),
-      lessons: (await _store.all()).values,
-      now: ref.read(clockProvider)(),
-    );
+    final allowed = await scheduler.notificationsAllowed();
+    final now = ref.read(clockProvider)();
+    final state = await _store.reminder();
+    // Nothing runs when the hour of grace ends, so a reminder already shown
+    // must be followed up now or not at all.
+    final delivered = state.inGrace(now) && !await scheduler.isPending();
+    final plan = allowed
+        ? planReminder(
+            state: state,
+            lessons: (await _store.all()).values,
+            now: now,
+            delivered: delivered,
+          )
+        : ReminderPlan(state: state.copyWith(clearLastScheduledAt: true));
     await _store.saveReminder(plan.state);
+    ref.invalidate(notificationsAllowedProvider);
     // A new day may have made lessons due since these were read.
     ref.invalidate(reminderStateProvider);
     ref.invalidate(reviewStatesProvider);
@@ -148,6 +204,8 @@ class RefreshController {
       await scheduler.cancel();
       return;
     }
+    // Its time has come and it may still arrive: replacing it would lose it.
+    if (!at.isAfter(now)) return;
     // Scheduling with the same id replaces the pending reminder.
     final lesson = await ref.read(lessonProvider(n).future);
     await scheduler.schedule(

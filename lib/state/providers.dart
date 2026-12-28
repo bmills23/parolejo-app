@@ -14,6 +14,7 @@ import '../models/changelog.dart';
 import '../models/word_timings.dart';
 import '../models/lesson.dart';
 import '../models/reading_text.dart';
+import '../models/translator_credit.dart';
 import '../logic/course_progress.dart';
 import '../logic/dictionary.dart';
 import '../logic/search_index.dart';
@@ -48,6 +49,15 @@ final languagesProvider = FutureProvider<List<Map<String, String>>>((
         (e) => (e as Map).map((k, v) => MapEntry(k.toString(), v.toString())),
       )
       .toList();
+});
+
+/// Who upstream names for each course language, for the Translators page.
+final translatorsProvider = FutureProvider<List<TranslatorCredit>>((ref) async {
+  final raw = await rootBundle.loadString('assets/content/translators.json');
+  return [
+    for (final e in jsonDecode(raw) as List)
+      TranslatorCredit.fromJson(e as Map),
+  ];
 });
 
 /// Display name of the current course language: the native name from

@@ -34,6 +34,7 @@ class _ExerciseTranslateTabState extends ConsumerState<ExerciseTranslateTab> {
         for (final it in widget.items) it.solvo.split(' | ').first,
       ],
       store: ref.read(exerciseAnswerStoreProvider),
+      lang: ref.read(courseLangProvider),
     );
     _fields.load().then((_) {
       if (mounted) setState(() {});

@@ -148,73 +148,80 @@ class _ClickableWordState extends ConsumerState<ClickableWord> {
 
     return showModalBottomSheet<void>(
       context: context,
-      builder: (_) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(word.text, style: Theme.of(context).textTheme.titleLarge),
-              if (whole != null) ...[
-                const SizedBox(height: 4),
-                Text(whole.join(', ')),
-              ] else if (dictionaryEntry != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  dictionaryEntry.headword,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 2),
-                Text(dictionaryEntry.gloss),
-                const SizedBox(height: 4),
-                Text(
-                  'From ESPDIC dictionary',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+      // A long word has more parts than fit in the default half-height sheet.
+      isScrollControlled: true,
+      builder: (sheetContext) => ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.85,
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(word.text, style: Theme.of(context).textTheme.titleLarge),
+                if (whole != null) ...[
+                  const SizedBox(height: 4),
+                  Text(whole.join(', ')),
+                ] else if (dictionaryEntry != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    dictionaryEntry.headword,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                ),
-              ],
-              if (widget.onSpeak != null || widget.onPlayFrom != null) ...[
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    if (widget.onSpeak != null)
-                      FilledButton.tonalIcon(
-                        icon: const Icon(Icons.volume_up),
-                        label: const Text('Hear the word'),
-                        onPressed: widget.onSpeak,
-                      ),
-                    if (widget.onPlayFrom != null)
-                      OutlinedButton.icon(
-                        icon: const Icon(Icons.play_arrow),
-                        label: const Text('Play from here'),
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                          widget.onPlayFrom!();
-                        },
-                      ),
-                  ],
-                ),
-              ],
-              if (word.morphemes.length > 1) ...[
-                const Divider(),
-                ...word.morphemes.map((m) {
-                  final t = lookupCI(widget.lookup, m);
-                  return ListTile(
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      m,
-                      style: const TextStyle(fontStyle: FontStyle.italic),
+                  const SizedBox(height: 2),
+                  Text(dictionaryEntry.gloss),
+                  const SizedBox(height: 4),
+                  Text(
+                    'From ESPDIC dictionary',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
-                    subtitle: Text(t?.join(', ') ?? '—'),
-                  );
-                }),
+                  ),
+                ],
+                if (widget.onSpeak != null || widget.onPlayFrom != null) ...[
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      if (widget.onSpeak != null)
+                        FilledButton.tonalIcon(
+                          icon: const Icon(Icons.volume_up),
+                          label: const Text('Hear the word'),
+                          onPressed: widget.onSpeak,
+                        ),
+                      if (widget.onPlayFrom != null)
+                        OutlinedButton.icon(
+                          icon: const Icon(Icons.play_arrow),
+                          label: const Text('Play from here'),
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                            widget.onPlayFrom!();
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+                if (word.morphemes.length > 1) ...[
+                  const Divider(),
+                  ...word.morphemes.map((m) {
+                    final t = lookupCI(widget.lookup, m);
+                    return ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        m,
+                        style: const TextStyle(fontStyle: FontStyle.italic),
+                      ),
+                      subtitle: Text(t?.join(', ') ?? '—'),
+                    );
+                  }),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

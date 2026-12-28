@@ -82,6 +82,27 @@ flutter {
     source = "../.."
 }
 
+// The bundle is what goes to Play, so it is not packaged while the tree is unfit
+// to ship (tool/check_store_build.dart says why). APKs, debug, profile and tests
+// are not checked.
+val checkStoreBuild = tasks.register<Exec>("checkStoreBuild") {
+    val properties = Properties()
+    rootProject.file("local.properties").inputStream().use { properties.load(it) }
+    workingDir = rootProject.file("..")
+    commandLine(
+        "${properties.getProperty("flutter.sdk")}/bin/cache/dart-sdk/bin/dart",
+        "tool/check_store_build.dart",
+    )
+}
+
+tasks.matching { it.name == "packageReleaseBundle" }.configureEach {
+    dependsOn(checkStoreBuild)
+}
+
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // Google Play's age range, for the check some places require (AgeCheck.kt).
+    implementation("com.google.android.play:age-signals:0.0.6")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.16.1")
 }

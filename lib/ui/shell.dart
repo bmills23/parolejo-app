@@ -26,6 +26,9 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
   int _index = 0;
   StreamSubscription<int>? _taps;
 
+  /// Whether the reminder that started the app has been looked for.
+  bool _started = false;
+
   @override
   void initState() {
     super.initState();
@@ -36,6 +39,7 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
       if (!mounted) return;
       unawaited(ref.read(refreshControllerProvider).reschedule());
       final launched = await scheduler.launchLesson();
+      _started = true;
       if (!mounted) return;
       if (launched != null && await _openRefresh(launched)) return;
       if (!mounted) return;
@@ -65,7 +69,16 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       ref.read(refreshControllerProvider).reschedule();
+      if (_started) unawaited(_openLaunchReminder());
     }
+  }
+
+  /// On Android the app can outlive its screen (a paused lesson keeps its
+  /// media notification), and a reminder that then opens a new screen is not
+  /// among the scheduler's taps.
+  Future<void> _openLaunchReminder() async {
+    final lesson = await ref.read(reminderSchedulerProvider).launchLesson();
+    if (lesson != null && mounted) await _openRefresh(lesson);
   }
 
   /// Opens the refresh a reminder points at, if that lesson is still done.

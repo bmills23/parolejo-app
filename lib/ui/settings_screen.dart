@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -76,6 +78,9 @@ class SettingsScreen extends ConsumerWidget {
               builder: (context, ref, _) {
                 final reminder = ref.watch(reminderStateProvider).value;
                 final enabled = reminder?.enabled ?? false;
+                final blocked =
+                    enabled &&
+                    ref.watch(notificationsAllowedProvider).value == false;
                 final minutes = reminder?.minutesOfDay ?? 19 * 60;
                 final time =
                     '${(minutes ~/ 60).toString().padLeft(2, '0')}:'
@@ -86,8 +91,10 @@ class SettingsScreen extends ConsumerWidget {
                     SwitchListTile(
                       secondary: const Icon(Icons.notifications_outlined),
                       title: const Text('Refresh reminders'),
-                      subtitle: const Text(
-                        'A reminder on the day a finished lesson is due',
+                      subtitle: Text(
+                        blocked
+                            ? remindersBlockedMessage
+                            : 'A reminder on the day a finished lesson is due',
                       ),
                       value: enabled,
                       onChanged: (on) async {
@@ -95,11 +102,7 @@ class SettingsScreen extends ConsumerWidget {
                         if (!ok && context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text(
-                                "Notifications are off for Parolejo. Turn "
-                                "them on in your phone's settings, then try "
-                                'again.',
-                              ),
+                              content: Text(remindersBlockedMessage),
                             ),
                           );
                         }
@@ -125,6 +128,27 @@ class SettingsScreen extends ConsumerWidget {
                         }
                       },
                     ),
+                    if (ref.watch(showDevToolsProvider))
+                      ListTile(
+                        leading: const Icon(Icons.bug_report_outlined),
+                        title: const Text('Send a test reminder in one minute'),
+                        subtitle: const Text('Development builds only'),
+                        onTap: () async {
+                          final sent = await controller.sendTestReminder();
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                sent
+                                    ? 'Test reminder in one minute. Leave the '
+                                          'app to see it.'
+                                    : 'Mark a lesson done first: the reminder '
+                                          'opens its refresh.',
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                   ],
                 );
               },
@@ -279,7 +303,11 @@ class SettingsScreen extends ConsumerWidget {
 
     if (confirmed != true || !context.mounted) return;
 
+    final scheduler = ref.read(reminderSchedulerProvider);
+    // Or a playing lesson would save its position again after the reset.
+    ref.read(audioHandlerProvider).forgetLesson();
     await resetAllData();
+    unawaited(scheduler.cancel());
 
     if (!context.mounted) return;
 
@@ -294,6 +322,9 @@ class SettingsScreen extends ConsumerWidget {
     ref.invalidate(lastLessonProvider);
     ref.invalidate(nextLessonProvider);
     ref.invalidate(lessonTitlesProvider);
+    ref.invalidate(reviewStatesProvider);
+    ref.invalidate(dueLessonsProvider);
+    ref.invalidate(reminderStateProvider);
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()

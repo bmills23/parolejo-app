@@ -141,30 +141,52 @@ class _Table extends StatelessWidget {
         final row = rows[i] as Map;
         final en = (row['en'] ?? '') as String;
         final ex = examples?[row['eo']] as List?;
-        return ListTile(
-          dense: true,
-          title: Text(row['eo'] as String),
-          trailing: en.isEmpty
-              ? null
-              : ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 200),
-                  child: Text(en, textAlign: TextAlign.end),
-                ),
-          subtitle: ex == null || ex.isEmpty
-              ? null
-              : Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final e in ex.cast<Map>())
-                        Text(
-                          'e.g. ${e['eo']} = ${e['en']}',
-                          style: Theme.of(context).textTheme.bodySmall,
+        // Not a ListTile: that caps the gloss at the height of one row, and
+        // some glosses run to several lines.
+        final theme = Theme.of(context);
+        return MergeSemantics(
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 24, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+                      ),
+                      child: Text(
+                        row['eo'] as String,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontSize: 13,
                         ),
+                      ),
+                    ),
+                    if (en.isNotEmpty) ...[
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Text(
+                          en,
+                          textAlign: TextAlign.end,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
                     ],
-                  ),
+                  ],
                 ),
+                if (ex != null && ex.isNotEmpty) const SizedBox(height: 4),
+                for (final e in (ex ?? const []).cast<Map>())
+                  Text(
+                    'e.g. ${e['eo']} = ${e['en']}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+              ],
+            ),
+          ),
         );
       },
     );

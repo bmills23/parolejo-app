@@ -19,6 +19,7 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
+            tooltip: 'Settings',
             onPressed: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
@@ -123,7 +124,11 @@ class HomeScreen extends ConsumerWidget {
                       final done =
                           ref.watch(lessonDoneProvider(i + 1)).value ?? false;
                       return done
-                          ? const Icon(Icons.check_circle, color: Colors.green)
+                          ? const Icon(
+                              Icons.check_circle,
+                              color: Colors.green,
+                              semanticLabel: 'Lesson done',
+                            )
                           : const Icon(Icons.chevron_right);
                     },
                   ),

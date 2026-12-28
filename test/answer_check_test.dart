@@ -119,6 +119,40 @@ void main() {
     });
   });
 
+  group('apostrophes', () {
+    const english = AnswerCheckContext.englishAnswer();
+
+    test('typed curly apostrophes match a straight one', () {
+      for (final mark in ['\u2019', '\u2018', '\u02BC']) {
+        expect(
+          isCorrect('s${mark}appeler', "s'appeler", context: english),
+          isTrue,
+        );
+        expect(isCorrect('l${mark}amiko', "l'amiko"), isTrue);
+      }
+    });
+
+    test('a typed straight apostrophe matches a curly one', () {
+      expect(
+        isCorrect("s'appeler", 's\u2019appeler', context: english),
+        isTrue,
+      );
+      expect(isCorrect("l'amiko", 'l\u2019amiko'), isTrue);
+    });
+
+    test('a missing apostrophe is still wrong', () {
+      expect(
+        isCorrect('sappeler', 's\u2019appeler', context: english),
+        isFalse,
+      );
+    });
+
+    test('curly quotes around an answer are stripped like straight ones', () {
+      expect(normalize('\u2018jes\u2019'), 'jes');
+      expect(normalizeEnglish('\u2018yes\u2019'), 'yes');
+    });
+  });
+
   group('English-answer normalization', () {
     test('does not x-convert English answers', () {
       const ctx = AnswerCheckContext.englishAnswer();

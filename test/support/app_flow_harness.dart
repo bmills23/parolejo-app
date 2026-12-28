@@ -48,6 +48,9 @@ class FakeLessonAudioController implements LessonAudioController {
   Future<void> setLoop(bool loop) async => calls.add('setLoop:$loop');
 
   @override
+  void forgetLesson() => loadedLesson = null;
+
+  @override
   Future<void> loadLesson(int index, String title) async {
     loadedLesson = index;
     calls.add('load:$index');

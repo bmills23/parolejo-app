@@ -83,9 +83,7 @@ class RefreshCard extends ConsumerWidget {
           .map(dueDay)
           .whereType<DateTime>()
           .reduce((a, b) => a.isBefore(b) ? a : b);
-      final latest = done.reduce(
-        (a, b) => a.doneAt!.isAfter(b.doneAt!) ? a : b,
-      );
+      final latest = mostRecentlyDone(done, now)!;
       children.add(
         Row(
           children: [
@@ -111,8 +109,16 @@ class RefreshCard extends ConsumerWidget {
               child: Text('Reminders paused after two were missed.'),
             ),
             TextButton(
-              onPressed: () =>
-                  ref.read(refreshControllerProvider).resumeReminders(),
+              onPressed: () async {
+                final ok = await ref
+                    .read(refreshControllerProvider)
+                    .resumeReminders();
+                if (!ok && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text(remindersBlockedMessage)),
+                  );
+                }
+              },
               child: const Text('Turn back on'),
             ),
           ],

@@ -22,6 +22,10 @@ abstract class LessonAudioController {
   int? get loadedLesson;
 
   Future<void> loadLesson(int index, String title);
+
+  /// Lets go of the loaded lesson without touching the sound: its position is
+  /// no longer saved, and opening it again loads it anew.
+  void forgetLesson();
   Future<void> play();
   Future<void> pause();
   Future<void> seek(Duration position);

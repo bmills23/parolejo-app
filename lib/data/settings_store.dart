@@ -76,4 +76,16 @@ class SettingsStore {
     final p = await SharedPreferences.getInstance();
     await p.setString('last_seen_version', version);
   }
+
+  /// The app version that made the audio copies in the cache; null when that
+  /// was not recorded (before 0.7.0).
+  Future<String?> audioCacheVersion() async {
+    final p = await SharedPreferences.getInstance();
+    return p.getString('audio_cache_version');
+  }
+
+  Future<void> setAudioCacheVersion(String version) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setString('audio_cache_version', version);
+  }
 }

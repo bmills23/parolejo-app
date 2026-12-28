@@ -1,10 +1,11 @@
 # Parolejo Privacy Policy
 
-Effective date: December 18, 2026
+Effective date: December 28, 2026
 
 In short: Parolejo collects no personal data. There are no accounts, no
 analytics, no advertising, and no tracking, and the app makes no network
-requests while you use it. Everything you do stays on your device.
+requests while you use it. Your progress, answers and settings are kept on your
+device, and we never receive them.
 
 ## Data we collect
 
@@ -13,13 +14,29 @@ are no user accounts and no sign-in.
 
 ## Data stored on your device
 
-The app stores the following locally on your device only:
+The app stores the following on your device:
 
-- Your lesson progress (which lessons you have completed, your next lesson).
-- Saved exercise answers.
-- App settings (course language, light/dark mode).
+- Lesson progress: which lessons you have completed, the last lesson you opened,
+  and the last tab you opened in each lesson.
+- Your saved exercise answers.
+- App settings: course language, light or dark mode, text size, and playback
+  speed.
+- Where the audio stopped in each lesson.
+- The app version whose What's new notes you last saw.
+- Refresh history for each lesson: when you completed it, how often and when you
+  last refreshed it, the sentence and question used last, and the words you
+  looked up and the answers you missed.
+- Your reminder settings, whether the app has asked to send notifications, the
+  next reminder if one is set, how many you ignored, and when you last ignored
+  one.
+- The app version that made the app's cached copies of the audio, and the lesson
+  picture shown in a reminder.
+- The date the app asked your app store for your age range (see Children's
+  privacy), or the app version that found no need to ask. This is left out of
+  backups.
 
-This data never leaves your device and is not accessible to us or anyone else.
+We never receive this data. If your phone's own backup is on, your phone may
+include the rest of it in that backup.
 
 ## Analytics, advertising, and tracking
 
@@ -29,10 +46,11 @@ technologies, and no third-party data collection of any kind.
 ## Network use
 
 Parolejo works fully offline. All course content, audio, and the dictionary are
-bundled in the app, and the app makes no network requests while you use it. The
-only time your device reaches the internet is if you tap an external link (for
-example a content-license page or esperanto12.net), which opens in your browser.
-Parolejo sends no data when you do this.
+bundled in the app, and the app itself makes no network requests. When it asks
+for your age range (see Children's privacy), your app store's software on the
+phone may contact the store's servers. If you tap an external link (for example a
+content-license page or esperanto12.net), it opens in your browser. Parolejo
+sends no data when you do this.
 
 ## Permissions
 
@@ -46,13 +64,21 @@ location, contacts, photos, or files.
 
 ## Children's privacy
 
-Parolejo is suitable for all ages. Because it collects no data at all, it does
-not knowingly collect information from children, or from anyone.
+Parolejo collects no personal data from anyone, including children.
+
+Where a law requires it, the app asks your app store (Google Play or the App
+Store) for your age range. Once you answer or refuse, it does not ask again for
+12 months. If the store gives no answer, the app tries again the next time it
+starts. The app does not save the answer or send it anywhere, and it is the same
+for every age.
 
 ## Deleting your data
 
-- Uninstalling the app removes all locally stored data.
-- You can also erase it in-app at any time: Settings -> Reset all data.
+- Uninstalling the app removes the data it stored on your device.
+- You can also erase your progress, answers and settings in the app at any time:
+  Settings -> Reset all data.
+- A backup your phone made earlier may still hold a copy. You manage that in your
+  phone's settings.
 
 ## Changes to this policy
 

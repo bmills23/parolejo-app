@@ -44,7 +44,7 @@ void main(List<String> args) {
 
   final contradictions = _contradictions(tokens, vocabIndex, dictionary);
   final vetReport = vetEntries(espdicLines);
-  final profanityFlags = _profanityFlags(vocabJson, dictionary);
+  final profanityFlags = _profanityFlags(vocabJson, dictionary, lessonJsons);
 
   Directory(auditDir).createSync(recursive: true);
   File('$auditDir/coverage_report.json').writeAsStringSync(
@@ -161,7 +161,11 @@ Set<String> _englishWords(String text) => _englishWordPattern
     .map((match) => match.group(0)!)
     .toSet();
 
-List<ProfanityFlag> _profanityFlags(Map vocabJson, Dictionary dictionary) {
+List<ProfanityFlag> _profanityFlags(
+  Map vocabJson,
+  Dictionary dictionary,
+  List<Map<String, dynamic>> lessonJsons,
+) {
   final entries = <ProfanityEntry>[
     for (final row in dictionary.rows)
       (headword: row.headword, gloss: row.gloss),
@@ -173,6 +177,7 @@ List<ProfanityFlag> _profanityFlags(Map vocabJson, Dictionary dictionary) {
               .map((item) => item.toString())
               .join('; '),
         ),
+    ...exerciseEntries(lessonJsons),
   ];
   final flags = scanEntries(entries);
   flags.sort((a, b) {

@@ -14,6 +14,13 @@ class FakeController implements LessonAudioController {
   final _speed = StreamController<double>.broadcast();
   final _loop = StreamController<bool>.broadcast();
   final calls = <String>[];
+
+  /// Holds loadLesson open until completed.
+  Completer<void>? loading;
+
+  /// The lesson another request loaded while this one was loading.
+  int? overtakenBy;
+
   @override
   int? loadedLesson;
   @override
@@ -31,8 +38,12 @@ class FakeController implements LessonAudioController {
   Stream<bool> get loopStream => _loop.stream;
 
   @override
+  void forgetLesson() => loadedLesson = null;
+
+  @override
   Future<void> loadLesson(int index, String title) async {
-    loadedLesson = index;
+    await loading?.future;
+    loadedLesson = overtakenBy ?? index;
     calls.add('load:$index');
   }
 
@@ -257,5 +268,71 @@ void main() {
     await tester.pump();
 
     expect(c.calls, contains('seek:0'));
+  });
+
+  Future<void> removePlayer(WidgetTester tester) =>
+      tester.pumpWidget(const MaterialApp(home: Scaffold(body: SizedBox())));
+
+  testWidgets('coming back to the loaded lesson does not move the audio', (
+    tester,
+  ) async {
+    final c = FakeController()..loadedLesson = 1;
+    await pumpPlayer(tester, c, loadResumeSeconds: () async => 60);
+    await tester.pumpAndSettle();
+
+    expect(c.calls.where((s) => s.startsWith('seek:')), isEmpty);
+  });
+
+  testWidgets('leaving while the lesson loads keeps its saved position', (
+    tester,
+  ) async {
+    final c = FakeController()..loading = Completer<void>();
+    final saves = <int>[];
+    await pumpPlayer(
+      tester,
+      c,
+      loadResumeSeconds: () async => 130,
+      onSavePosition: saves.add,
+    );
+    // The player still reports the start, or the previous lesson's place.
+    c._dur.add(const Duration(seconds: 200));
+    c._pos.add(const Duration(seconds: 7));
+    await tester.pump();
+    await tester.pump();
+    await removePlayer(tester);
+    expect(saves, isEmpty);
+
+    // The lesson still ends up at its saved place, because reopening it
+    // finds it loaded and leaves the position alone.
+    c.loading!.complete();
+    await tester.pump();
+    expect(c.calls, contains('seek:130'));
+  });
+
+  testWidgets('a load overtaken by another lesson does not seek it', (
+    tester,
+  ) async {
+    final c = FakeController()..loading = Completer<void>();
+    await pumpPlayer(tester, c, loadResumeSeconds: () async => 130);
+    await removePlayer(tester);
+    c.overtakenBy = 2;
+    c.loading!.complete();
+    await tester.pump();
+    expect(c.calls.where((s) => s.startsWith('seek:')), isEmpty);
+  });
+
+  testWidgets('another lesson\'s position is not saved under this one', (
+    tester,
+  ) async {
+    final c = FakeController();
+    final saves = <int>[];
+    await pumpPlayer(tester, c, onSavePosition: saves.add);
+    c.loadedLesson = 2;
+    c._dur.add(const Duration(seconds: 200));
+    c._pos.add(const Duration(seconds: 50));
+    await tester.pump();
+    await tester.pump();
+    await removePlayer(tester);
+    expect(saves, isEmpty);
   });
 }

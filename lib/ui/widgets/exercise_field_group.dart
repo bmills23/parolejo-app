@@ -8,6 +8,9 @@ class ExerciseFields {
   final String exerciseKey;
   final List<String> revealValues; // the value to fill on Solvu, per blank
   final ExerciseAnswerStore store;
+
+  /// The course language, for an exercise answered in that language.
+  final String? lang;
   late final List<TextEditingController> controllers;
 
   ExerciseFields({
@@ -15,6 +18,7 @@ class ExerciseFields {
     required this.exerciseKey,
     required this.revealValues,
     required this.store,
+    this.lang,
   }) {
     controllers = List.generate(
       revealValues.length,
@@ -23,15 +27,26 @@ class ExerciseFields {
   }
 
   /// Loads any saved answers into the controllers and starts persisting changes.
+  /// An answer saved before keys had a language, and not moved at the start of
+  /// the app (ExerciseAnswerStore.migrateTranslateAnswers), moves to the
+  /// current one.
   Future<void> load() async {
+    final moves = <Future<void>>[];
     for (var i = 0; i < controllers.length; i++) {
-      final key = store.answerKey(lesson, exerciseKey, i);
-      final saved = await store.answer(key);
+      final key = store.answerKey(lesson, exerciseKey, i, lang: lang);
+      final oldKey = store.answerKey(lesson, exerciseKey, i);
+      var saved = await store.answer(key);
+      if (saved.isEmpty && key != oldKey) {
+        saved = await store.answer(oldKey);
+        if (saved.isNotEmpty) moves.add(store.moveAnswer(oldKey, key));
+      }
       if (saved.isNotEmpty) controllers[i].text = saved;
       controllers[i].addListener(
         () => store.setAnswer(key, controllers[i].text),
       );
     }
+    // Waited for last, so slow storage does not hold up the fields.
+    await Future.wait(moves);
   }
 
   void solveAll() {

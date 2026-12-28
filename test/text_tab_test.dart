@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:esperanto12/audio/lesson_audio_controller.dart';
+import 'package:esperanto12/audio/lesson_audio_handler.dart';
 import 'package:esperanto12/logic/dictionary.dart';
 import 'package:esperanto12/models/lesson.dart';
 import 'package:esperanto12/models/word_timings.dart';
@@ -12,6 +13,7 @@ import 'package:esperanto12/state/providers.dart';
 import 'package:esperanto12/ui/tabs/text_tab.dart';
 import 'package:esperanto12/ui/widgets/clickable_word.dart';
 
+import 'support/fake_audio_engine.dart';
 import 'support/fake_clip_player.dart';
 
 class _FakeAudioController implements LessonAudioController {
@@ -47,6 +49,9 @@ class _FakeAudioController implements LessonAudioController {
 
   @override
   Future<void> setLoop(bool loop) async {}
+
+  @override
+  void forgetLesson() => loadedLesson = null;
 
   @override
   Future<void> loadLesson(int index, String title) async {
@@ -188,7 +193,11 @@ void main() {
     late _FakeAudioController audio;
     late FakeClipPlayer clips;
 
-    Future<void> pump(WidgetTester tester, {WordTimings? timings}) async {
+    Future<void> pump(
+      WidgetTester tester, {
+      WordTimings? timings,
+      LessonAudioController? controller,
+    }) async {
       await tester.binding.setSurfaceSize(const Size(900, 2400));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       audio = _FakeAudioController();
@@ -196,7 +205,7 @@ void main() {
       await tester.pumpWidget(
         harness(
           overrides: [
-            audioHandlerProvider.overrideWithValue(audio),
+            audioHandlerProvider.overrideWithValue(controller ?? audio),
             wordClipPlayerProvider.overrideWithValue(clips),
             wordAudioProvider.overrideWith(
               (ref) async => const {'amiko': 'words/x.m4a'},
@@ -225,6 +234,28 @@ void main() {
 
       expect(audio.calls, ['seek:1500', 'play']);
       expect(find.text('Play from here'), findsNothing); // sheet closed
+    });
+
+    testWidgets('"Play from here" does not start a lesson opened meanwhile', (
+      tester,
+    ) async {
+      final slow = Completer<void>();
+      final engine = FakeAudioEngine()..loading = slow;
+      final handler = LessonAudioHandler(player: engine);
+      await pump(tester, controller: handler);
+      await tester.tap(find.text('\u0109u'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play from here'));
+      await tester.pumpAndSettle();
+      unawaited(handler.loadLesson(3, 'Tri'));
+      slow.complete();
+      await tester.pumpAndSettle();
+
+      expect(handler.loadedLesson, 3);
+      expect(engine.playing, isFalse);
+      expect(engine.calls, isNot(contains('seek 1')));
+      await handler.pause();
+      await tester.pumpAndSettle();
     });
 
     testWidgets('"Hear the word" plays only that word from the recording', (
@@ -383,6 +414,74 @@ void main() {
       audio.wordPositions.add(at(1));
       await tester.pumpAndSettle();
       expect(position.pixels, 0);
+    });
+
+    // The last words are inside the follow margin even with the text scrolled
+    // to its end, so each of them asks to be scrolled to.
+    group('does not undo a move to another tab', () {
+      const last = paragraphs * perParagraph - 2;
+
+      Future<TabController> pumpTabs(WidgetTester tester) async {
+        await tester.binding.setSurfaceSize(const Size(400, 800));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        audio = _FakeAudioController()..loadedLesson = 1;
+        final tabs = TabController(length: 2, vsync: tester);
+        addTearDown(tabs.dispose);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              audioHandlerProvider.overrideWithValue(audio),
+              wordClipPlayerProvider.overrideWithValue(FakeClipPlayer()),
+              wordAudioProvider.overrideWith((ref) async => const {}),
+              wordTimingsProvider.overrideWith((ref, lesson) async => timings),
+              dictionaryProvider.overrideWith(
+                (ref) async => Dictionary.fromJson({'v': 1, 'e': const []}),
+              ),
+            ],
+            child: MaterialApp(
+              home: Scaffold(
+                body: TabBarView(
+                  controller: tabs,
+                  children: [
+                    TextTab(lesson: long, lookup: (_) => null),
+                    const Text('Grammar page'),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        audio.wordPositions.add(at(last));
+        await tester.pumpAndSettle();
+        expect(onScreen(tester, last), isTrue);
+        return tabs;
+      }
+
+      testWidgets('by a tap', (tester) async {
+        final tabs = await pumpTabs(tester);
+        tabs.animateTo(1);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        audio.wordPositions.add(at(last + 1));
+        await tester.pumpAndSettle();
+        expect(tabs.index, 1);
+        expect(find.text('Grammar page'), findsOneWidget);
+      });
+
+      testWidgets('by a swipe', (tester) async {
+        final tabs = await pumpTabs(tester);
+        final swipe = await tester.startGesture(const Offset(350, 400));
+        await swipe.moveBy(const Offset(-40, 0));
+        await swipe.moveBy(const Offset(-220, 0));
+        await tester.pump();
+        audio.wordPositions.add(at(last + 1));
+        await tester.pump(const Duration(milliseconds: 50));
+        await swipe.moveBy(const Offset(-20, 0));
+        await swipe.up();
+        await tester.pumpAndSettle();
+        expect(tabs.index, 1);
+      });
     });
   });
 }

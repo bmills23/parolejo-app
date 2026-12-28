@@ -338,25 +338,38 @@ class RefreshScreenState extends ConsumerState<RefreshScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Text(
-                          _words[i].text,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        if (!_timings.isEmpty)
-                          IconButton(
-                            tooltip: 'Hear the word',
-                            icon: const Icon(Icons.volume_up),
-                            onPressed: () => _sayWord(i),
+                    // The button drops to its own line when large text leaves
+                    // no room for it beside the word.
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  _words[i].text,
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                              ),
+                              if (!_timings.isEmpty)
+                                IconButton(
+                                  tooltip: 'Hear the word',
+                                  icon: const Icon(Icons.volume_up),
+                                  onPressed: () => _sayWord(i),
+                                ),
+                            ],
                           ),
-                        const Spacer(),
-                        if (!_revealed.contains(i))
-                          TextButton(
-                            onPressed: () => setState(() => _revealed.add(i)),
-                            child: const Text('Show meaning'),
-                          ),
-                      ],
+                          if (!_revealed.contains(i))
+                            TextButton(
+                              onPressed: () => setState(() => _revealed.add(i)),
+                              child: const Text('Show meaning'),
+                            ),
+                        ],
+                      ),
                     ),
                     _sentence(plan.listen, emphasize: i),
                     if (_revealed.contains(i)) ...[
@@ -454,6 +467,11 @@ class RefreshScreenState extends ConsumerState<RefreshScreen> {
                               ? Colors.green
                               : i == _chosen
                               ? theme.colorScheme.error
+                              : null,
+                          semanticLabel: i == q.answer
+                              ? 'right'
+                              : i == _chosen
+                              ? 'wrong'
                               : null,
                         ),
                         const SizedBox(width: 8),

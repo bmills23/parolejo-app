@@ -145,6 +145,22 @@ void main() {
     );
   });
 
+  test('finishing a refresh takes the shown reminder away', () async {
+    await remindersOn();
+    await ReviewStore().save(
+      recordRefresh(
+        markDone(3, DateTime(2027, 1, 10)),
+        now,
+        wasDue: true,
+        missedWords: const [],
+        sentenceStart: 0,
+      ),
+    );
+    await container().read(refreshControllerProvider).afterRefresh();
+    // Scheduling alone replaces only the pending one.
+    expect(scheduler.calls, ['cancel', 'schedule']);
+  });
+
   test('a reminder setting saved during the prompt is kept', () async {
     await container()
         .read(refreshControllerProvider)
@@ -226,6 +242,24 @@ void main() {
       expect(find.byType(RefreshScreen), findsOneWidget);
     });
 
+    // Android can open a new screen on an app that is still running, for
+    // instance while a paused lesson keeps its media notification.
+    testWidgets('a reminder that brings back a running app opens the refresh', (
+      tester,
+    ) async {
+      await ReviewStore().save(markDone(3, DateTime(2027, 1, 1)));
+      await pumpAppFlow(
+        tester,
+        overrides: [reminderSchedulerProvider.overrideWithValue(scheduler)],
+      );
+      expect(find.byType(RefreshScreen), findsNothing);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.detached);
+      scheduler.launch = 3;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.byType(RefreshScreen), findsOneWidget);
+    });
+
     testWidgets('start and resume reschedule', (tester) async {
       await pumpAppFlow(
         tester,
@@ -273,9 +307,54 @@ void main() {
       await tester.tap(find.text('Refresh reminders'));
       await tester.pumpAndSettle();
       expect(
-        find.textContaining("Notifications are off for Parolejo"),
+        find.text('Reminders blocked. Allow them in phone settings.'),
         findsOneWidget,
       );
+    });
+
+    Future<void> pumpSettings(WidgetTester tester, {required bool dev}) async {
+      await tester.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            reminderSchedulerProvider.overrideWithValue(scheduler),
+            clockProvider.overrideWithValue(() => now),
+            showDevToolsProvider.overrideWithValue(dev),
+          ],
+          child: const MaterialApp(home: SettingsScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('development builds can send a test reminder in a minute', (
+      tester,
+    ) async {
+      await ReviewStore().save(markDone(3, DateTime(2027, 1, 19)));
+      await pumpSettings(tester, dev: true);
+      await tester.tap(find.text('Send a test reminder in one minute'));
+      await tester.pumpAndSettle();
+      final s = scheduler.scheduled.single;
+      expect(s.at, now.add(const Duration(minutes: 1)));
+      expect(s.lesson, 3);
+      expect(s.title, 'Refresh · 3. En kafejo');
+      expect(s.picture, isNotNull);
+    });
+
+    testWidgets('the test reminder asks for a finished lesson first', (
+      tester,
+    ) async {
+      await pumpSettings(tester, dev: true);
+      await tester.tap(find.text('Send a test reminder in one minute'));
+      await tester.pumpAndSettle();
+      expect(scheduler.scheduled, isEmpty);
+      expect(find.textContaining('Mark a lesson done first'), findsOneWidget);
+    });
+
+    testWidgets('release builds have no test reminder row', (tester) async {
+      await pumpSettings(tester, dev: false);
+      expect(find.text('Send a test reminder in one minute'), findsNothing);
     });
 
     testWidgets('settings toggle and time', (tester) async {

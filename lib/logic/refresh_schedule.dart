@@ -107,6 +107,25 @@ List<int> dueLessons(Iterable<LessonReviewState> states, DateTime now) {
   return [for (final d in due) d.$1];
 }
 
+/// The lesson most recently marked done, or null when none is done. Dates
+/// after today come from [staggerLegacy] and say nothing about when a lesson
+/// was finished, so they count only when there is no other.
+LessonReviewState? mostRecentlyDone(
+  Iterable<LessonReviewState> states,
+  DateTime now,
+) {
+  final done = [
+    for (final s in states)
+      if (s.doneAt != null) s,
+  ]..sort((a, b) => a.doneAt!.compareTo(b.doneAt!));
+  if (done.isEmpty) return null;
+  final today = _date(now);
+  return done.lastWhere(
+    (s) => !_date(s.doneAt!).isAfter(today),
+    orElse: () => done.first,
+  );
+}
+
 /// Done dates for lessons finished before review tracking existed: the lowest
 /// lesson is due today, each next one a day later.
 Map<int, DateTime> staggerLegacy(List<int> doneWithoutDate, DateTime now) {

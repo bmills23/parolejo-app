@@ -3,9 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:esperanto12/audio/lesson_audio_handler.dart';
 import 'package:esperanto12/data/settings_store.dart';
 import 'package:esperanto12/state/providers.dart';
 import 'package:esperanto12/ui/settings_screen.dart';
+
+import 'support/fake_audio_engine.dart';
 
 /// Records the persisted text scale synchronously, so the test never races the
 /// real (un-awaited) async SharedPreferences write the screen fires.
@@ -66,7 +69,14 @@ void main() {
     tester,
   ) async {
     useTallSurface(tester);
-    final container = ProviderContainer();
+    // The reset tells the lesson player to forget its lesson.
+    final container = ProviderContainer(
+      overrides: [
+        audioHandlerProvider.overrideWithValue(
+          LessonAudioHandler(player: FakeAudioEngine()),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
     container.read(textScaleProvider.notifier).state = 1.4;
     container.read(playbackSpeedProvider.notifier).state = 0.5;

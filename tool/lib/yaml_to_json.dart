@@ -24,6 +24,25 @@ List<Map<String, dynamic>> parseTranslate(dynamic rows) => (rows as List).map((
   return {'prompt': entry.key.toString(), 'solvo': _joinSolutions(entry.value)};
 }).toList();
 
+/// Replaces the answers of the Translate rows named in [overrides], a map of
+/// prompt to answer, keeping the row order (saved answers are stored by row).
+/// Throws when a named row is missing, so a correction cannot be lost quietly.
+List<Map<String, dynamic>> applyExerciseOverrides(
+  List<Map<String, dynamic>> rows,
+  Map? overrides,
+) {
+  if (overrides == null) return rows;
+  final prompts = {for (final row in rows) row['prompt']};
+  final missing = overrides.keys.where((k) => !prompts.contains(k));
+  if (missing.isNotEmpty) {
+    throw ArgumentError('exercise override without a row: $missing');
+  }
+  return [
+    for (final row in rows)
+      {...row, 'solvo': overrides[row['prompt']] ?? row['solvo']},
+  ];
+}
+
 /// The full Esperanto sentence of an exercise-2 row, as upstream spells it
 /// to key that row's translation: an empty `videbla` separates words, and
 /// punctuation sits against the word before it.
@@ -216,14 +235,35 @@ Map<String, dynamic> buildTableWords(dynamic tabelvorto, dynamic klarigo) {
 /// Upstream credits machine translations to the model's maker as the
 /// language's author (agordoj/lingvoj.yml); flag those for the AI notice.
 bool isAiTranslated(Map info) {
-  const makers = {'openai', 'anthropic', 'claude', 'google-gemini', 'deepl'};
   final authors = info['aŭtoroj'];
-  if (authors is! List) return false;
-  return authors.any(
-    (a) =>
-        a is Map &&
-        makers.contains(
-          (a['github'] ?? a['nomo'] ?? '').toString().toLowerCase(),
-        ),
-  );
+  return authors is List && authors.any(_isAiMaker);
+}
+
+bool _isAiMaker(Object? author) {
+  const makers = {'openai', 'anthropic', 'claude', 'google-gemini', 'deepl'};
+  return author is Map &&
+      makers.contains(
+        (author['github'] ?? author['nomo'] ?? '').toString().toLowerCase(),
+      );
+}
+
+/// The names upstream lists for one language in agordoj/lingvoj.yml, as spelled
+/// there, with AI makers kept apart from people. GitHub handles are left out.
+Map<String, dynamic> translatorCredit(String code, String native, Map info) {
+  final authors = info['aŭtoroj'];
+  final named = [
+    if (authors is List)
+      for (final a in authors)
+        if (a is Map && a['nomo'] != null) a,
+  ];
+  List<String> names(bool ai) => [
+    for (final a in named)
+      if (_isAiMaker(a) == ai) a['nomo'].toString(),
+  ];
+  return {
+    'code': code,
+    'native': native,
+    'people': names(false),
+    'ai': names(true),
+  };
 }

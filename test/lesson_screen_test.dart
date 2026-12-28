@@ -5,12 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:esperanto12/audio/lesson_audio_controller.dart';
+import 'package:esperanto12/audio/lesson_audio_handler.dart';
 import 'package:esperanto12/data/progress_store.dart';
 import 'package:esperanto12/models/lesson.dart';
 import 'package:esperanto12/state/providers.dart';
 import 'package:esperanto12/state/refresh_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:esperanto12/ui/lesson_screen.dart';
+
+import 'support/fake_audio_engine.dart';
 
 class _FakeProgressStore extends ProgressStore {
   final done = <int, bool>{};
@@ -66,6 +69,9 @@ class _FakeAudioController implements LessonAudioController {
 
   @override
   Future<void> setLoop(bool loop) async {}
+
+  @override
+  void forgetLesson() => loadedLesson = null;
 
   @override
   Future<void> loadLesson(int index, String title) async {
@@ -150,5 +156,45 @@ void main() {
       (await container.read(reviewStatesProvider.future))[1]?.doneAt,
       isNull,
     );
+  });
+
+  testWidgets('a lesson plays on undisturbed while other tabs are open', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'lesson_pos_3': 60});
+    final engine = FakeAudioEngine();
+    final handler = LessonAudioHandler(player: engine);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          progressStoreProvider.overrideWithValue(_FakeProgressStore()),
+          lessonProvider.overrideWith((ref, index) async => _lesson(index)),
+          vocabProvider.overrideWith(
+            (ref) async => const <String, List<String>>{},
+          ),
+          audioHandlerProvider.overrideWithValue(handler),
+          wordAudioProvider.overrideWith(
+            (ref) async => const <String, String>{},
+          ),
+        ],
+        child: const MaterialApp(home: LessonScreen(index: 3)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(engine.calls, ['load 03.m4a', 'seek 60']);
+    await handler.play();
+    engine.playTo(const Duration(seconds: 100));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Grammar'));
+    await tester.pumpAndSettle();
+    engine.calls.clear();
+
+    await tester.tap(find.text('Text'));
+    await tester.pumpAndSettle();
+    expect(engine.calls, isEmpty);
+    expect(engine.playing, isTrue);
+
+    await handler.pause(); // ends the handler's save timer
+    await tester.pumpAndSettle();
   });
 }

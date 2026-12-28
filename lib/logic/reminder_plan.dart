@@ -4,6 +4,10 @@ library;
 
 import 'refresh_schedule.dart';
 
+/// How long after its time a reminder may still arrive. Android delivers
+/// inexact alarms late, so nothing counts as ignored before this has passed.
+const reminderGrace = Duration(hours: 1);
+
 /// Reminder settings plus what the app remembers about past reminders.
 class ReminderState {
   final bool enabled;
@@ -49,21 +53,31 @@ class ReminderState {
     permissionAsked: permissionAsked ?? this.permissionAsked,
   );
 
+  /// Whether the pending reminder's time has come but it may still arrive.
+  bool inGrace(DateTime now) {
+    final pending = lastScheduledAt;
+    return pending != null &&
+        !pending.isAfter(now) &&
+        pending.add(reminderGrace).isAfter(now);
+  }
+
+  // Times are saved in UTC: the alarm goes off at one moment, which a local
+  // time without a zone would misstate after a flight.
   Map<String, dynamic> toJson() => {
     'enabled': enabled,
     'minutesOfDay': minutesOfDay,
     'ignoredCount': ignoredCount,
     if (lastScheduledAt != null)
-      'lastScheduledAt': lastScheduledAt!.toIso8601String(),
+      'lastScheduledAt': lastScheduledAt!.toUtc().toIso8601String(),
     if (lastIgnoredAt != null)
-      'lastIgnoredAt': lastIgnoredAt!.toIso8601String(),
+      'lastIgnoredAt': lastIgnoredAt!.toUtc().toIso8601String(),
     'permissionAsked': permissionAsked,
   };
 
   factory ReminderState.fromJson(Map json) {
     DateTime? date(String key) {
       final v = json[key];
-      return v is String ? DateTime.tryParse(v) : null;
+      return v is String ? DateTime.tryParse(v)?.toLocal() : null;
     }
 
     return ReminderState(
@@ -78,7 +92,8 @@ class ReminderState {
 }
 
 class ReminderPlan {
-  /// When to send the reminder; null for none.
+  /// When to send the reminder; null for none. A time that is not after now is
+  /// the pending reminder, still due to arrive: leave its alarm alone.
   final DateTime? at;
   final int? lesson;
 
@@ -96,6 +111,10 @@ ReminderPlan planReminder({
   required ReminderState state,
   required Iterable<LessonReviewState> lessons,
   required DateTime now,
+
+  /// Whether the phone has already shown the pending reminder. It cannot arrive
+  /// again, so there is nothing to wait for.
+  bool delivered = false,
 }) {
   final refreshes = [
     for (final l in lessons)
@@ -110,16 +129,20 @@ ReminderPlan planReminder({
       refreshedSince(s.lastIgnoredAt!)) {
     s = s.copyWith(ignoredCount: 0);
   }
-  // A pending reminder whose time has passed was either answered or ignored.
+  bool waiting() => !delivered && s.inGrace(now);
+  // A pending reminder whose time has passed was answered, may still arrive,
+  // or was ignored.
   final pending = s.lastScheduledAt;
   if (pending != null && !pending.isAfter(now)) {
-    s = refreshedSince(pending)
-        ? s.copyWith(ignoredCount: 0, clearLastScheduledAt: true)
-        : s.copyWith(
-            ignoredCount: s.ignoredCount + 1,
-            lastIgnoredAt: pending,
-            clearLastScheduledAt: true,
-          );
+    if (refreshedSince(pending)) {
+      s = s.copyWith(ignoredCount: 0, clearLastScheduledAt: true);
+    } else if (!waiting()) {
+      s = s.copyWith(
+        ignoredCount: s.ignoredCount + 1,
+        lastIgnoredAt: pending,
+        clearLastScheduledAt: true,
+      );
+    }
   }
 
   ReminderPlan none() =>
@@ -138,6 +161,9 @@ ReminderPlan planReminder({
     }
   }
   if (due == null) return none();
+  if (waiting()) {
+    return ReminderPlan(at: s.lastScheduledAt, lesson: lesson, state: s);
+  }
 
   final today = DateTime(now.year, now.month, now.day);
   var at = _slot(due.isAfter(today) ? due : today, s.minutesOfDay);

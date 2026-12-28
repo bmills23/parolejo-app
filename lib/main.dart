@@ -1,8 +1,12 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'age/age_check.dart';
 import 'app.dart';
+import 'app_version.dart';
+import 'audio/asset_cache.dart';
 import 'audio/lesson_audio_handler.dart';
+import 'data/exercise_answer_store.dart';
 import 'data/progress_store.dart';
 import 'data/review_store.dart';
 import 'data/settings_store.dart';
@@ -24,10 +28,17 @@ Future<void> main() async {
   await ReviewStore().migrateLegacy({
     for (var i = 1; i <= 12; i++) i: await progress.isLessonDone(i),
   }, DateTime.now());
+  // Before the learner can change the course language.
+  await ExerciseAnswerStore().migrateTranslateAnswers(courseLang);
+  await refreshAudioCache(
+    version: appVersion,
+    cachedBy: settings.audioCacheVersion,
+    setCachedBy: settings.setAudioCacheVersion,
+  );
   final reminders = LocalReminderScheduler();
   await reminders.init();
   final audioHandler = await AudioService.init(
-    builder: () => LessonAudioHandler(),
+    builder: () => LessonAudioHandler(onPosition: settings.setLessonPosition),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.bryanmills.parolejo.audio',
       androidNotificationChannelName: 'Lesson audio',
@@ -51,4 +62,5 @@ Future<void> main() async {
       child: const App(),
     ),
   );
+  AgeCheck().start();
 }

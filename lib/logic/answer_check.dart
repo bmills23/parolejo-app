@@ -22,6 +22,8 @@ const _leadingEnglishArticles = {'a', 'an', 'the'};
 final _surroundingPunctuation = RegExp(
   r'''^[\s\.,!?:;"'()\[\]]+|[\s\.,!?:;"'()\[\]]+$''',
 );
+// Phone keyboards type curly apostrophes; the course content uses both kinds.
+final _curlyApostrophe = RegExp('[\u2018\u2019\u02BC]');
 final _whitespaceRun = RegExp(r'\s+');
 final _anyWhitespace = RegExp(r'\s');
 
@@ -60,7 +62,9 @@ String esperantigu(String s) {
 
 /// Layer 1 answer normalization.
 String normalize(String s) {
-  final converted = esperantigu(s.trim().toLowerCase());
+  final converted = esperantigu(
+    s.replaceAll(_curlyApostrophe, "'").trim().toLowerCase(),
+  );
   final stripped = converted.replaceAll(_surroundingPunctuation, '');
   return stripped.replaceAll(_whitespaceRun, ' ').trim();
 }
@@ -69,7 +73,7 @@ String normalize(String s) {
 /// conversion, so English words with cx/gx/ux digraphs are not mangled
 /// (for example `auxiliary` stays `auxiliary`, not `aŭiliary`).
 String normalizeEnglish(String s) {
-  final lowered = s.trim().toLowerCase();
+  final lowered = s.replaceAll(_curlyApostrophe, "'").trim().toLowerCase();
   final stripped = lowered.replaceAll(_surroundingPunctuation, '');
   return stripped.replaceAll(_whitespaceRun, ' ').trim();
 }

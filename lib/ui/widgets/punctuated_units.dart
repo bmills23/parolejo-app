@@ -19,7 +19,14 @@ List<Widget> punctuatedUnits(
     children.add(
       unit.length == 1
           ? unit.single
-          : Row(mainAxisSize: MainAxisSize.min, children: List.of(unit)),
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              // At very large font sizes a word wider than the screen wraps.
+              children: [
+                Flexible(child: unit.first),
+                ...unit.skip(1),
+              ],
+            ),
     );
     unit.clear();
   }

@@ -28,4 +28,39 @@ void main() {
       expect(flags.single.reason, 'esperanto-root:fik');
     });
   });
+
+  test('exerciseEntries reads all three exercises of a lesson', () {
+    final entries = exerciseEntries([
+      {
+        'exercises': {
+          'translate': [
+            {'prompt': 'hundaĉo', 'solvo': 'cur'},
+          ],
+          'complete': [
+            {
+              'segments': [
+                {'kind': 'text', 'text': 'Mi est'},
+                {'kind': 'blank', 'solvo': 'as'},
+              ],
+              'translation': 'I am',
+            },
+          ],
+          'translateAnswer': [
+            {
+              'demando': 'Who is here?',
+              'parts': [
+                {'kind': 'blank', 'label': 'who', 'solvo': 'Kiu'},
+              ],
+            },
+          ],
+        },
+      },
+    ]);
+
+    expect(entries, [
+      (headword: 'hundaĉo', gloss: 'cur'),
+      (headword: 'Mi estas', gloss: 'I am'),
+      (headword: 'Kiu', gloss: 'Who is here?; who'),
+    ]);
+  });
 }

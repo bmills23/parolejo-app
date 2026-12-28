@@ -13,6 +13,12 @@ typedef Scheduled = ({
 
 class FakeReminderScheduler implements ReminderScheduler {
   bool grant = true;
+
+  /// Whether the phone lets the app show notifications.
+  bool allowed = true;
+
+  /// Whether the alarm has yet to go off.
+  bool pending = true;
   int? launch;
   final calls = <String>[];
   final scheduled = <Scheduled>[];
@@ -25,6 +31,12 @@ class FakeReminderScheduler implements ReminderScheduler {
     calls.add('request');
     return grant;
   }
+
+  @override
+  Future<bool> notificationsAllowed() async => allowed;
+
+  @override
+  Future<bool> isPending() async => pending;
 
   @override
   Future<void> schedule({
@@ -48,7 +60,11 @@ class FakeReminderScheduler implements ReminderScheduler {
   Future<void> cancel() async => calls.add('cancel');
 
   @override
-  Future<int?> launchLesson() async => launch;
+  Future<int?> launchLesson() async {
+    final lesson = launch;
+    launch = null;
+    return lesson;
+  }
 
   @override
   Stream<int> get taps => _taps.stream;

@@ -162,4 +162,26 @@ void main() {
     );
     expect(ReminderState.fromJson(s.toJson()).toJson(), s.toJson());
   });
+
+  test('the pending reminder is saved as a moment, not a wall time', () {
+    // The alarm goes off at one moment wherever the phone is, so the saved
+    // time must name that moment after a flight to another time zone.
+    final at = DateTime(2027, 1, 11, 19);
+    final json = on.copyWith(lastScheduledAt: at, lastIgnoredAt: at).toJson();
+    for (final key in ['lastScheduledAt', 'lastIgnoredAt']) {
+      final saved = DateTime.parse(json[key] as String);
+      expect(saved.isUtc, isTrue, reason: key);
+      expect(saved.isAtSameMomentAs(at), isTrue, reason: key);
+    }
+    final back = ReminderState.fromJson(json);
+    expect(back.lastScheduledAt, at); // equal only when both are local
+    expect(back.lastIgnoredAt, at);
+  });
+
+  test('times saved without a zone are still read', () {
+    final s = ReminderState.fromJson(const {
+      'lastScheduledAt': '2027-01-11T19:00:00.000',
+    });
+    expect(s.lastScheduledAt, DateTime(2027, 1, 11, 19));
+  });
 }

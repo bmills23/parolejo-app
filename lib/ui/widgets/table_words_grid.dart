@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 /// Renders the structured Esperanto correlative ("table words") grid from the
@@ -12,19 +14,34 @@ class TableWordsGrid extends StatelessWidget {
     final rows = (data['rows'] as List).cast<Map>();
     final cols = (data['cols'] as List).cast<Map>();
     final cells = data['cells'] as Map;
-    final scheme = Theme.of(context).colorScheme;
-    const rowHeight = 64.0;
+    final theme = Theme.of(context);
+    final labelStyle = theme.textTheme.bodyMedium!.copyWith(
+      fontWeight: FontWeight.bold,
+      color: theme.colorScheme.primary,
+    );
+    final meaningStyle = theme.textTheme.bodySmall!;
+
+    // The row labels stay on screen, so they may take 40% of it and wrap.
+    const stemMargin = 12.0;
+    final stemWidth = MediaQuery.sizeOf(context).width * 0.4 - 2 * stemMargin;
+    // The two tables below share one row height: the scaled text of a cell, or
+    // the tallest row label if that wraps to more lines.
+    final scaler = MediaQuery.textScalerOf(context);
+    final headingHeight = 64.0 * max(1.0, scaler.scale(12) / 12);
+    var rowHeight = headingHeight;
+    for (final r in rows) {
+      final height =
+          _textHeight(context, '${r['stem']}-', labelStyle, stemWidth) +
+          _textHeight(context, '${r['meaning']}', meaningStyle, stemWidth);
+      rowHeight = max(rowHeight, height + 12);
+    }
 
     Widget head(String label, String meaning) => Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(fontWeight: FontWeight.bold, color: scheme.primary),
-        ),
-        if (meaning.isNotEmpty)
-          Text(meaning, style: Theme.of(context).textTheme.bodySmall),
+        Text(label, style: labelStyle),
+        if (meaning.isNotEmpty) Text(meaning, style: meaningStyle),
       ],
     );
 
@@ -46,16 +63,22 @@ class TableWordsGrid extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DataTable(
-                headingRowHeight: rowHeight,
+                headingRowHeight: headingHeight,
                 dataRowMinHeight: rowHeight,
                 dataRowMaxHeight: rowHeight,
                 columnSpacing: 16,
+                horizontalMargin: stemMargin,
                 columns: const [DataColumn(label: SizedBox(width: 36))],
                 rows: [
                   for (final r in rows)
                     DataRow(
                       cells: [
-                        DataCell(head('${r['stem']}-', '${r['meaning']}')),
+                        DataCell(
+                          ConstrainedBox(
+                            constraints: BoxConstraints(maxWidth: stemWidth),
+                            child: head('${r['stem']}-', '${r['meaning']}'),
+                          ),
+                        ),
                       ],
                     ),
                 ],
@@ -64,7 +87,7 @@ class TableWordsGrid extends StatelessWidget {
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: DataTable(
-                    headingRowHeight: rowHeight,
+                    headingRowHeight: headingHeight,
                     dataRowMinHeight: rowHeight,
                     dataRowMaxHeight: rowHeight,
                     columnSpacing: 16,
@@ -94,6 +117,30 @@ class TableWordsGrid extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  /// The height [text] takes when wrapped to [width], as a Text widget here
+  /// would draw it.
+  static double _textHeight(
+    BuildContext context,
+    String text,
+    TextStyle style,
+    double width,
+  ) {
+    if (text.isEmpty) return 0;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: MediaQuery.boldTextOf(context)
+            ? style.copyWith(fontWeight: FontWeight.bold)
+            : style,
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: width);
+    final height = painter.height;
+    painter.dispose();
+    return height;
   }
 
   DataCell _cell(BuildContext context, Map cell) {

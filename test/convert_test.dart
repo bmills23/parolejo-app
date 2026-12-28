@@ -45,6 +45,23 @@ void main() {
       ]);
     });
 
+    test('applyExerciseOverrides replaces one answer and keeps the order', () {
+      final rows = [
+        {'prompt': 'a', 'solvo': '1'},
+        {'prompt': 'b', 'solvo': '2'},
+      ];
+      expect(applyExerciseOverrides(rows, {'b': '3'}), [
+        {'prompt': 'a', 'solvo': '1'},
+        {'prompt': 'b', 'solvo': '3'},
+      ]);
+      expect(applyExerciseOverrides(rows, null), rows);
+      // A correction whose row has gone upstream must not vanish unseen.
+      expect(
+        () => applyExerciseOverrides(rows, {'c': '3'}),
+        throwsArgumentError,
+      );
+    });
+
     test('parseComplete (Ex2) -> visible segments + blanks', () {
       final r = parseComplete([
         [
@@ -141,6 +158,30 @@ void main() {
           ],
         },
       ]);
+    });
+  });
+
+  test('translatorCredit splits the named people from AI makers', () {
+    expect(
+      translatorCredit('de', 'Deutsch', {
+        'aŭtoroj': [
+          {'nomo': 'Georg Jähnig', 'github': 'georgjaehnig'},
+          {'nomo': 'Sebastian Hartwig', 'github': null},
+          {'nomo': 'OpenAI', 'github': 'openai'},
+        ],
+      }),
+      {
+        'code': 'de',
+        'native': 'Deutsch',
+        'people': ['Georg Jähnig', 'Sebastian Hartwig'],
+        'ai': ['OpenAI'],
+      },
+    );
+    expect(translatorCredit('xx', 'X', {}), {
+      'code': 'xx',
+      'native': 'X',
+      'people': <String>[],
+      'ai': <String>[],
     });
   });
 

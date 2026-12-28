@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../app_version.dart';
+import 'translators_screen.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -53,13 +54,32 @@ class AboutScreen extends StatelessWidget {
             ),
             const _BodyText(
               'Modifications to that material in this app: converted from the '
-              'source YAML to JSON; the narration by Emilio Cid re-encoded '
-              'for mobile, timed word by word against the lesson text, and '
-              'cut into single-word clips with their volume evened out.',
+              'source YAML to JSON; in the introduction, grammar notes and '
+              'after-the-course pages, links fixed and HTML tags replaced with '
+              'plain text; one place-name meaning (Montokalva) added to the '
+              'English vocabulary; the lesson illustrations converted to WebP; '
+              'the narration by Emilio Cid re-encoded for mobile, timed word '
+              'by word against the lesson text, and cut into single-word clips '
+              'with their volume evened out; and one vulgar exercise answer in '
+              'lesson 12 replaced, in 14 course languages.',
             ),
             const _LinkTile(
               title: 'Course source',
               url: 'https://github.com/Esperanto/kurso-zagreba-metodo',
+            ),
+            const _LinkTile(
+              title: 'Course authors, as the course project lists them',
+              url:
+                  'https://github.com/Esperanto/kurso-zagreba-metodo/blob/master/AUTHORS.md',
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.translate),
+              title: const Text('Translators'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const TranslatorsScreen()),
+              ),
             ),
             const _SectionHeader('Dictionary'),
             const _BodyText(
@@ -67,9 +87,8 @@ class AboutScreen extends StatelessWidget {
               'Denisowski, licensed CC BY 3.0. This app bundles a modified '
               'copy: duplicate entries are merged, a small number of explicit '
               'or offensive entries are removed, and some glosses are '
-              'corrected, so the app stays suitable for all ages. The '
-              'unmodified source and the full list of changes are in the '
-              'project repository.',
+              'corrected. The unmodified source and the full list of changes '
+              'are in the project repository.',
             ),
             const _LinkTile(
               title: 'ESPDIC readme',

@@ -1,11 +1,13 @@
 // Converts the CC-licensed source YAML into the app's bundled JSON assets.
 // English is written to assets/content/ (the app's default paths); every ready
 // language is also written to assets/content/lang/<code>/ for the in-app course
-// language picker, alongside a languages.json manifest.
+// language picker, alongside a languages.json manifest and translators.json,
+// the names shown on the Translators page.
 // Run: dart run tool/convert.dart [path-to-kurso-zagreba-metodo]
 import 'dart:convert';
 import 'dart:io';
 import 'package:yaml/yaml.dart';
+import 'lib/inline_html.dart';
 import 'lib/link_fixes.dart';
 import 'lib/yaml_to_json.dart';
 
@@ -40,6 +42,12 @@ Map _jsonMapIfPresent(String path) {
   return jsonDecode(file.readAsStringSync()) as Map;
 }
 
+/// Reads a translated Markdown file from the source course and makes it
+/// renderable in the app: dead and relative links fixed, inline HTML replaced
+/// by plain-text equivalents.
+String _markdown(String path) =>
+    inlineHtmlToText(fixMarkdownLinks(File(path).readAsStringSync()));
+
 List<Map> _yamlMapsIn(String dir) => Directory(dir)
     .listSync()
     .whereType<File>()
@@ -48,11 +56,24 @@ List<Map> _yamlMapsIn(String dir) => Directory(dir)
     .toList();
 
 /// Generates the language-dependent content for [lang] into [out]. When
-/// [isRoot] the filenames match the app's legacy English paths (ui_en.json) and
-/// the English vocab overrides are applied; otherwise it writes ui.json with no
-/// overrides. Throws if a required source file is missing (the caller skips that
-/// language).
-void generateLang(String src, String out, String lang, {required bool isRoot}) {
+/// [isRoot] the filenames match the app's legacy English paths (ui_en.json);
+/// otherwise it writes ui.json. The corrections in [overridesPath] are English
+/// glosses, so only English gets them. [exerciseOverridesPath] corrects Translate
+/// answers, keyed by language, lesson and prompt. Throws if a required source file is
+/// missing (the caller skips that language).
+void generateLang(
+  String src,
+  String out,
+  String lang, {
+  required bool isRoot,
+  required String overridesPath,
+  required String exerciseOverridesPath,
+}) {
+  final exerciseOverrides = File(exerciseOverridesPath).existsSync()
+      ? (jsonDecode(File(exerciseOverridesPath).readAsStringSync())
+                as Map)[lang]
+            as Map?
+      : null;
   final tradVortaro = '$src/enhavo/tradukenda/$lang/vortaro';
   Directory('$out/lessons').createSync(recursive: true);
 
@@ -69,11 +90,8 @@ void generateLang(String src, String out, String lang, {required bool isRoot}) {
       )
       .toList();
   var vocab = mergeVocab(vocabCats);
-  if (isRoot) {
-    vocab = applyVocabOverrides(
-      vocab,
-      _jsonMapIfPresent('$out/vocab_overrides.json'),
-    );
+  if (lang == 'en') {
+    vocab = applyVocabOverrides(vocab, _jsonMapIfPresent(overridesPath));
   }
   File('$out/vocab.json').writeAsStringSync(jsonEncode(vocab));
 
@@ -84,12 +102,8 @@ void generateLang(String src, String out, String lang, {required bool isRoot}) {
   ).writeAsStringSync(jsonEncode(mergeUi(uiMaps)));
 
   // Standalone prose pages: introduction + after-the-course.
-  final intro = fixMarkdownLinks(
-    File('$src/enhavo/tradukenda/$lang/enkonduko.md').readAsStringSync(),
-  );
-  final post = fixMarkdownLinks(
-    File('$src/enhavo/tradukenda/$lang/post.md').readAsStringSync(),
-  );
+  final intro = _markdown('$src/enhavo/tradukenda/$lang/enkonduko.md');
+  final post = _markdown('$src/enhavo/tradukenda/$lang/post.md');
   File('$out/intro.md').writeAsStringSync(intro);
   File('$out/post.md').writeAsStringSync(post);
 
@@ -125,13 +139,18 @@ void generateLang(String src, String out, String lang, {required bool isRoot}) {
 
   // Lessons 01..12. Lesson text + the complete-the-sentence exercise are
   // shared (netradukenda); grammar + the two translate exercises are per-lang.
-  final images = _yaml('$src/enhavo/netradukenda/lecionaj_bildoj.yml') as Map;
+  // The picture file writes 08 and 09 without quotes, so YAML reads those two
+  // keys as numbers.
+  final images = {
+    for (final e
+        in (_yaml('$src/enhavo/netradukenda/lecionaj_bildoj.yml') as Map)
+            .entries)
+      e.key.toString().padLeft(2, '0'): e.value,
+  };
   for (var i = 1; i <= 12; i++) {
     final nn = i.toString().padLeft(2, '0');
     final text = _yaml('$src/enhavo/netradukenda/tekstoj/$nn.yml') as Map;
-    final grammar = fixMarkdownLinks(
-      File('$src/enhavo/tradukenda/$lang/gramatiko/$nn.md').readAsStringSync(),
-    );
+    final grammar = _markdown('$src/enhavo/tradukenda/$lang/gramatiko/$nn.md');
     final ex1 = _yaml('$src/enhavo/tradukenda/$lang/ekzercoj/traduku/$nn.yml');
     final ex2 = _yaml(
       '$src/enhavo/netradukenda/ekzercoj/kompletigu-la-frazojn/$nn.yml',
@@ -159,7 +178,10 @@ void generateLang(String src, String out, String lang, {required bool isRoot}) {
       'grammar': grammar,
       if (images[nn] case {'alt': final alt}) 'imageAlt': alt.toString(),
       'exercises': {
-        'translate': parseTranslate(ex1),
+        'translate': applyExerciseOverrides(
+          parseTranslate(ex1),
+          exerciseOverrides?[nn] as Map?,
+        ),
         'complete': parseComplete(
           ex2,
           translations: ex2Translations.existsSync()
@@ -179,13 +201,26 @@ void main(List<String> args) {
       : Directory.current.uri.resolve('../kurso-zagreba-metodo').toFilePath();
   final out = Directory.current.uri.resolve('assets/content').toFilePath();
 
+  final overridesPath = '$out/vocab_overrides.json';
+  final exerciseOverridesPath = Directory.current.uri
+      .resolve('tool/data/exercise_overrides.json')
+      .toFilePath();
+
   // English at the legacy root paths (the app's default).
-  generateLang(src, out, 'en', isRoot: true);
+  generateLang(
+    src,
+    out,
+    'en',
+    isRoot: true,
+    overridesPath: overridesPath,
+    exerciseOverridesPath: exerciseOverridesPath,
+  );
   stderr.writeln('wrote en (root)');
 
   // Every ready language into assets/content/lang/<code>/, plus a manifest.
   final lingvoj = _yaml('$src/agordoj/lingvoj.yml') as Map;
   final manifest = <Map<String, String>>[];
+  final credits = <Map<String, dynamic>>[];
   for (final entry in lingvoj.entries) {
     final code = entry.key.toString();
     final info = entry.value;
@@ -194,13 +229,21 @@ void main(List<String> args) {
     final native = (nom is Map ? nom['fontlingve'] : null)?.toString() ?? code;
     final eo = (nom is Map ? nom['esperante'] : null)?.toString() ?? code;
     try {
-      generateLang(src, '$out/lang/$code', code, isRoot: false);
+      generateLang(
+        src,
+        '$out/lang/$code',
+        code,
+        isRoot: false,
+        overridesPath: overridesPath,
+        exerciseOverridesPath: exerciseOverridesPath,
+      );
       manifest.add({
         'code': code,
         'native': native,
         'esperante': eo,
         if (isAiTranslated(info)) 'aiTranslated': 'true',
       });
+      credits.add(translatorCredit(code, native, info));
     } catch (e) {
       // Remove the partial directory created before the failure.
       final dir = Directory('$out/lang/$code');
@@ -210,5 +253,9 @@ void main(List<String> args) {
   }
   manifest.sort((a, b) => a['native']!.compareTo(b['native']!));
   File('$out/languages.json').writeAsStringSync(jsonEncode(manifest));
+  credits.sort(
+    (a, b) => (a['native'] as String).compareTo(b['native'] as String),
+  );
+  File('$out/translators.json').writeAsStringSync(jsonEncode(credits));
   stderr.writeln('languages: ${manifest.length}');
 }

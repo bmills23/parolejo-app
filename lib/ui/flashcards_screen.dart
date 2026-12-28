@@ -120,6 +120,19 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
     if (_deck.isEmpty) {
       return const Center(child: Text('No cards for this deck.'));
     }
+    // Fills the screen when it is tall enough. On a phone held sideways the
+    // card keeps its minimum height and the screen scrolls.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(child: _content(s)),
+        ),
+      ),
+    );
+  }
+
+  Widget _content(FlashcardSession s) {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(

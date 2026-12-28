@@ -4,6 +4,7 @@ import '../logic/word_extraction.dart' show VocabLookup;
 import '../models/reading_text.dart';
 import '../state/providers.dart';
 import 'widgets/clickable_word.dart';
+import 'widgets/combined_text_scaler.dart';
 import 'widgets/punctuated_units.dart';
 
 /// A slim, text-only reader for a curated CI [ReadingText]. Reuses the existing
@@ -44,9 +45,12 @@ class ReadingScreen extends ConsumerWidget {
             16 + MediaQuery.of(context).viewPadding.bottom,
           ),
           child: MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context).copyWith(
+              textScaler: CombinedTextScaler(
+                MediaQuery.textScalerOf(context),
+                textScale,
+              ),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

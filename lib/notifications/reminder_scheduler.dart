@@ -15,6 +15,14 @@ abstract class ReminderScheduler {
   /// Asks the system for permission to notify; true when granted.
   Future<bool> requestPermission();
 
+  /// Whether the system lets the app notify. Never prompts, and says true when
+  /// it cannot tell.
+  Future<bool> notificationsAllowed();
+
+  /// Whether the scheduled reminder has yet to be delivered. Says true when it
+  /// cannot tell.
+  Future<bool> isPending();
+
   Future<void> schedule({
     required DateTime at,
     required int lesson,
@@ -25,10 +33,11 @@ abstract class ReminderScheduler {
     Uint8List? picture,
   });
 
-  /// Removes the pending reminder (and only it).
+  /// Removes the reminder, whether pending or already showing.
   Future<void> cancel();
 
-  /// The lesson of the reminder that launched the app, if one did.
+  /// The lesson of the reminder that opened the app, if one did. Each tap is
+  /// reported once, here or in [taps], so this can be asked on every resume.
   Future<int?> launchLesson();
 
   /// Lessons of reminders tapped while the app is running.
@@ -39,6 +48,12 @@ abstract class ReminderScheduler {
 class NoopReminderScheduler implements ReminderScheduler {
   @override
   Future<bool> requestPermission() async => false;
+
+  @override
+  Future<bool> notificationsAllowed() async => false;
+
+  @override
+  Future<bool> isPending() async => true;
 
   @override
   Future<void> schedule({
@@ -141,10 +156,26 @@ class LocalReminderScheduler implements ReminderScheduler {
         ),
       ),
       onDidReceiveNotificationResponse: (response) {
-        final lesson = int.tryParse(response.payload ?? '');
+        // With no listener yet, leave the tap for launchLesson to find.
+        if (!_taps.hasListener) return;
+        final lesson = _take(response.payload);
         if (lesson != null) _taps.add(lesson);
       },
     );
+  }
+
+  /// Reminders already reported as tapped. The system keeps returning the one
+  /// that opened the current screen.
+  final _taken = <String>{};
+
+  /// Unique to one reminder: the lesson, then when it goes off.
+  static String _payload(int lesson, DateTime at) =>
+      '$lesson@${at.millisecondsSinceEpoch}';
+
+  /// The lesson of a tapped reminder; null if this tap was reported before.
+  int? _take(String? payload) {
+    if (payload == null || !_taken.add(payload)) return null;
+    return int.tryParse(payload.split('@').first);
   }
 
   Future<void> _ensureZone() async {
@@ -160,25 +191,67 @@ class LocalReminderScheduler implements ReminderScheduler {
     _zoneReady = true;
   }
 
+  /// The learner can switch off the reminder channel alone, which leaves the
+  /// app-wide permission granted. A channel not created yet is not blocked.
+  Future<bool> _channelBlocked(
+    AndroidFlutterLocalNotificationsPlugin android,
+  ) async {
+    try {
+      final channels = await android.getNotificationChannels() ?? [];
+      return channels.any(
+        (c) => c.id == _channel && c.importance == Importance.none,
+      );
+    } on Object {
+      return false;
+    }
+  }
+
   @override
   Future<bool> requestPermission() async {
-    if (Platform.isAndroid) {
-      return await _plugin
-              .resolvePlatformSpecificImplementation<
-                AndroidFlutterLocalNotificationsPlugin
-              >()
-              ?.requestNotificationsPermission() ??
-          false;
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (android != null) {
+      final granted = await android.requestNotificationsPermission() ?? false;
+      return granted && !await _channelBlocked(android);
     }
-    if (Platform.isIOS) {
-      return await _plugin
-              .resolvePlatformSpecificImplementation<
-                IOSFlutterLocalNotificationsPlugin
-              >()
-              ?.requestPermissions(alert: true, sound: true) ??
-          false;
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    return await ios?.requestPermissions(alert: true, sound: true) ?? false;
+  }
+
+  @override
+  Future<bool> notificationsAllowed() async {
+    try {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      if (android != null) {
+        if (await android.areNotificationsEnabled() == false) return false;
+        return !await _channelBlocked(android);
+      }
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      return (await ios?.checkPermissions())?.isEnabled ?? true;
+    } on Object {
+      return true;
     }
-    return false;
+  }
+
+  @override
+  Future<bool> isPending() async {
+    try {
+      final requests = await _plugin.pendingNotificationRequests();
+      return requests.any((r) => r.id == _id);
+    } on Object {
+      return true;
+    }
   }
 
   @override
@@ -197,7 +270,7 @@ class LocalReminderScheduler implements ReminderScheduler {
       scheduledDate: tz.TZDateTime.from(at, tz.local),
       notificationDetails: await _details(title, body, picture),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      payload: '$lesson',
+      payload: _payload(lesson, at),
     );
   }
 
@@ -208,7 +281,7 @@ class LocalReminderScheduler implements ReminderScheduler {
   Future<int?> launchLesson() async {
     final details = await _plugin.getNotificationAppLaunchDetails();
     if (details?.didNotificationLaunchApp != true) return null;
-    return int.tryParse(details?.notificationResponse?.payload ?? '');
+    return _take(details?.notificationResponse?.payload);
   }
 
   @override

@@ -9,6 +9,7 @@ import '../../models/word_timings.dart';
 import '../../logic/word_extraction.dart';
 import '../../state/providers.dart';
 import '../widgets/clickable_word.dart';
+import '../widgets/combined_text_scaler.dart';
 import '../widgets/lesson_audio_player.dart';
 import '../widgets/punctuated_units.dart';
 
@@ -62,7 +63,10 @@ class _TextTabState extends ConsumerState<TextTab> {
 
   Future<void> _playFrom(int word) async {
     final audio = ref.read(audioHandlerProvider);
-    await audio.loadLesson(widget.lesson.index, _audioTitle);
+    final lesson = widget.lesson.index;
+    await audio.loadLesson(lesson, _audioTitle);
+    // Another lesson was opened while this one was loading.
+    if (audio.loadedLesson != lesson) return;
     await audio.seek(_timings.words[word].start);
     await audio.play();
   }
@@ -91,8 +95,10 @@ class _TextTabState extends ConsumerState<TextTab> {
     final bottom = top + word.size.height;
     final margin = view.size.height * 0.15;
     if (top >= margin && bottom <= view.size.height - margin) return;
-    Scrollable.ensureVisible(
-      wordContext,
+    // Only the text: Scrollable.ensureVisible would also scroll the pages of
+    // the tabs around it, undoing a tab change in progress.
+    scrollable!.position.ensureVisible(
+      word,
       alignment: 0.3,
       duration: const Duration(milliseconds: 250),
     );
@@ -105,6 +111,12 @@ class _TextTabState extends ConsumerState<TextTab> {
     await ref
         .read(wordClipPlayerProvider)
         .playSegment('assets/audio/$nn.m4a', clip.start, clip.end);
+  }
+
+  Future<void> _sayClip(String clip) async {
+    final player = ref.read(wordClipPlayerProvider);
+    await ref.read(audioHandlerProvider).pause();
+    await player.play(clip);
   }
 
   String get _audioTitle =>
@@ -171,7 +183,7 @@ class _TextTabState extends ConsumerState<TextTab> {
               ? () => _sayWord(index)
               : clip == null
               ? null
-              : () => ref.read(wordClipPlayerProvider).play(clip),
+              : () => _sayClip(clip),
         );
       });
       paragraphs.add(
@@ -225,12 +237,15 @@ class _TextTabState extends ConsumerState<TextTab> {
                   settings.setLessonPosition(lesson.index, s),
             ),
             const SizedBox(height: 8),
-            // Lesson text honors the Settings text-size preference; the image and
-            // audio controls above stay at their normal size.
+            // Lesson text honors the phone's font size and the Settings text
+            // size together; the audio controls above follow the phone's only.
             MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(textScale)),
+              data: MediaQuery.of(context).copyWith(
+                textScaler: CombinedTextScaler(
+                  MediaQuery.textScalerOf(context),
+                  textScale,
+                ),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

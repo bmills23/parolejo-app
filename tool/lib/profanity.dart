@@ -77,6 +77,35 @@ List<ProfanityFlag> scanEntries(Iterable<Object?> entries) {
   return flags;
 }
 
+/// The answers and translations of every exercise in [lessons], as entries for
+/// [scanEntries]: the Esperanto as headword, the course language as gloss.
+List<ProfanityEntry> exerciseEntries(Iterable<Map> lessons) => [
+  for (final lesson in lessons)
+    if (lesson['exercises'] case final Map exercises) ...[
+      for (final row in exercises['translate'] as List? ?? const [])
+        (headword: row['prompt'].toString(), gloss: row['solvo'].toString()),
+      for (final row in exercises['complete'] as List? ?? const [])
+        (
+          // An empty text segment separates two words.
+          headword: [
+            for (final s in row['segments'] as List)
+              s['text'] == '' ? ' ' : (s['text'] ?? s['solvo'] ?? ''),
+          ].join(),
+          gloss: (row['translation'] ?? '').toString(),
+        ),
+      for (final row in exercises['translateAnswer'] as List? ?? const [])
+        (
+          headword: [
+            for (final p in row['parts'] as List) ?p['solvo'],
+          ].join(' '),
+          gloss: [
+            row['demando'],
+            for (final p in row['parts'] as List) ?p['label'],
+          ].join('; '),
+        ),
+    ],
+];
+
 ProfanityEntry _entryFromObject(Object? entry) {
   if (entry case (headword: final String headword, gloss: final String gloss)) {
     return (headword: headword, gloss: gloss);

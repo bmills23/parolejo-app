@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../state/providers.dart';
 
 /// Speaker button for a single Esperanto word. Renders nothing when no
-/// bundled clip exists for the word. Never auto-plays.
+/// bundled clip exists for the word. Never auto-plays. Pauses the lesson, so
+/// the two are not heard at once.
 class WordAudioButton extends ConsumerWidget {
   final String word;
   const WordAudioButton({super.key, required this.word});
@@ -17,7 +18,12 @@ class WordAudioButton extends ConsumerWidget {
       icon: const Icon(Icons.volume_up_outlined),
       visualDensity: VisualDensity.compact,
       tooltip: 'Play pronunciation',
-      onPressed: () => ref.read(wordClipPlayerProvider).play(path),
+      onPressed: () async {
+        // Read first: this button may be gone once the lesson has paused.
+        final player = ref.read(wordClipPlayerProvider);
+        await ref.read(audioHandlerProvider).pause();
+        await player.play(path);
+      },
     );
   }
 }

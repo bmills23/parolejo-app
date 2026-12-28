@@ -48,144 +48,156 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       appBar: AppBar(title: const Text('Dictionary')),
       body: SafeArea(
         top: false,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                children: [
-                  TextField(
-                    autofocus: true,
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search),
-                      hintText: 'Search Esperanto or $langName',
-                      border: const OutlineInputBorder(),
+        // One scroll view for the controls and the results: on a phone held
+        // sideways the keyboard leaves no room for results under the controls.
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  children: [
+                    TextField(
+                      autofocus: true,
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.search),
+                        hintText: 'Search Esperanto or $langName',
+                        border: const OutlineInputBorder(),
+                      ),
+                      onChanged: _onQueryChanged,
                     ),
-                    onChanged: _onQueryChanged,
-                  ),
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: SegmentedButton<SearchDirection>(
-                      segments: [
-                        const ButtonSegment(
-                          value: SearchDirection.all,
-                          label: Text('Both'),
-                        ),
-                        ButtonSegment(
-                          value: SearchDirection.eoToEn,
-                          label: Text('EO → $langName'),
-                        ),
-                        ButtonSegment(
-                          value: SearchDirection.enToEo,
-                          label: Text('$langName → EO'),
-                        ),
-                      ],
-                      selected: {_direction},
-                      onSelectionChanged: (selection) {
-                        setState(() => _direction = selection.single);
-                      },
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: SegmentedButton<SearchDirection>(
+                        segments: [
+                          const ButtonSegment(
+                            value: SearchDirection.all,
+                            label: Text('Both'),
+                          ),
+                          ButtonSegment(
+                            value: SearchDirection.eoToEn,
+                            label: Text('EO → $langName'),
+                          ),
+                          ButtonSegment(
+                            value: SearchDirection.enToEo,
+                            label: Text('$langName → EO'),
+                          ),
+                        ],
+                        selected: {_direction},
+                        onSelectionChanged: (selection) {
+                          setState(() => _direction = selection.single);
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: SegmentedButton<SearchScope>(
-                      segments: const [
-                        ButtonSegment(
-                          value: SearchScope.course,
-                          label: Text('Course'),
-                        ),
-                        ButtonSegment(
-                          value: SearchScope.all,
-                          label: Text('All'),
-                        ),
-                      ],
-                      selected: {_scope},
-                      onSelectionChanged: (s) {
-                        setState(() => _scope = s.single);
-                      },
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: SegmentedButton<SearchScope>(
+                        segments: const [
+                          ButtonSegment(
+                            value: SearchScope.course,
+                            label: Text('Course'),
+                          ),
+                          ButtonSegment(
+                            value: SearchScope.all,
+                            label: Text('All'),
+                          ),
+                        ],
+                        selected: {_scope},
+                        onSelectionChanged: (s) {
+                          setState(() => _scope = s.single);
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             if (dictionaryStillLoading)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Dictionary still loading...',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Dictionary still loading...',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),
               ),
-            Expanded(
-              child: indexAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(child: Text('Error: $e')),
-                data: (index) {
-                  final scoped = _scope == SearchScope.all
-                      ? index
-                      : [
-                          for (final e in index)
-                            if (e.source == SearchEntry.courseSource) e,
-                        ];
-                  if (_q.isEmpty) {
-                    if (_scope == SearchScope.course) {
-                      final list = [...scoped]
-                        ..sort((a, b) => a.eoLower.compareTo(b.eoLower));
-                      return ListView.builder(
-                        itemCount: list.length,
-                        itemBuilder: (c, i) => _ResultTile(
-                          list[i],
-                          isEnglishCourse: isEnglishCourse,
-                        ),
-                      );
-                    }
-                    return const Center(
-                      child: Text('Type to search course words and ESPDIC.'),
+            indexAsync.when(
+              loading: () => const _Message(CircularProgressIndicator()),
+              error: (e, _) => _Message(Text('Error: $e')),
+              data: (index) {
+                final scoped = _scope == SearchScope.all
+                    ? index
+                    : [
+                        for (final e in index)
+                          if (e.source == SearchEntry.courseSource) e,
+                      ];
+                if (_q.isEmpty) {
+                  if (_scope == SearchScope.course) {
+                    final list = [...scoped]
+                      ..sort((a, b) => a.eoLower.compareTo(b.eoLower));
+                    return SliverList.builder(
+                      itemCount: list.length,
+                      itemBuilder: (c, i) => _ResultTile(
+                        list[i],
+                        isEnglishCourse: isEnglishCourse,
+                      ),
                     );
                   }
-                  final results = searchEntries(
-                    scoped,
-                    _q,
-                    direction: _direction,
+                  return const _Message(
+                    Text('Type to search course words and ESPDIC.'),
                   );
-                  if (results.isEmpty) {
-                    if (_scope == SearchScope.course) {
-                      return Center(
-                        child: TextButton.icon(
-                          icon: const Icon(Icons.travel_explore),
-                          label: const Text(
-                            'No course matches - Search all of ESPDIC',
-                          ),
-                          onPressed: () {
-                            setState(() => _scope = SearchScope.all);
-                          },
+                }
+                final results = searchEntries(
+                  scoped,
+                  _q,
+                  direction: _direction,
+                );
+                if (results.isEmpty) {
+                  if (_scope == SearchScope.course) {
+                    return _Message(
+                      TextButton.icon(
+                        icon: const Icon(Icons.travel_explore),
+                        label: const Text(
+                          'No course matches - Search all of ESPDIC',
                         ),
-                      );
-                    }
-                    return const Center(child: Text('No matches.'));
+                        onPressed: () {
+                          setState(() => _scope = SearchScope.all);
+                        },
+                      ),
+                    );
                   }
-                  return ListView.builder(
-                    itemCount: results.length,
-                    itemBuilder: (c, i) => _ResultTile(
-                      results[i],
-                      isEnglishCourse: isEnglishCourse,
-                    ),
-                  );
-                },
-              ),
+                  return const _Message(Text('No matches.'));
+                }
+                return SliverList.builder(
+                  itemCount: results.length,
+                  itemBuilder: (c, i) =>
+                      _ResultTile(results[i], isEnglishCourse: isEnglishCourse),
+                );
+              },
             ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Shown in place of the results, centred in the space under the controls.
+class _Message extends StatelessWidget {
+  final Widget child;
+  const _Message(this.child);
+
+  @override
+  Widget build(BuildContext context) =>
+      SliverFillRemaining(hasScrollBody: false, child: Center(child: child));
 }
 
 class _ResultTile extends StatelessWidget {

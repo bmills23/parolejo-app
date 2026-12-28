@@ -61,15 +61,31 @@ class _ExerciseTranslateAnswerTabState
         if (p.kind == 'punct') {
           parts.add(Text(p.text));
         } else {
+          // The prompt stands above the field, where a long one can wrap; as
+          // the field's own label it was cut off.
           parts.add(
-            AnswerField(
-              controller: _fields.controllers[k],
-              solvo: p.solvo,
-              context: isEligibleContentWord(p.solvo)
-                  ? AnswerCheckContext.eoContentWord(synonyms: synonyms)
-                  : const AnswerCheckContext.exact(),
-              label: p.label,
-              width: 130,
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (p.label.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    // Read out as the field's name instead.
+                    child: ExcludeSemantics(child: Text(p.label)),
+                  ),
+                Semantics(
+                  label: p.label,
+                  child: AnswerField(
+                    controller: _fields.controllers[k],
+                    solvo: p.solvo,
+                    context: isEligibleContentWord(p.solvo)
+                        ? AnswerCheckContext.eoContentWord(synonyms: synonyms)
+                        : const AnswerCheckContext.exact(),
+                    width: 130,
+                  ),
+                ),
+              ],
             ),
           );
           k++;
@@ -91,7 +107,8 @@ class _ExerciseTranslateAnswerTabState
                 Wrap(
                   spacing: 6,
                   runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+                  // Fields and punctuation line up under prompts of any height.
+                  crossAxisAlignment: WrapCrossAlignment.end,
                   children: parts,
                 ),
               ],

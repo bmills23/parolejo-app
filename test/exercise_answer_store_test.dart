@@ -16,6 +16,31 @@ void main() {
     );
   });
 
+  test('only Translate keys carry the course language', () {
+    final store = ExerciseAnswerStore();
+
+    expect(
+      store.answerKey(1, 'translate', 0, lang: 'de'),
+      'ans_de_1_translate_0',
+    );
+    expect(store.answerKey(2, 'complete', 3, lang: 'de'), 'ans_2_complete_3');
+    expect(
+      store.answerKey(12, 'translateAnswer', 7, lang: 'de'),
+      'ans_12_translateAnswer_7',
+    );
+  });
+
+  test('moveAnswer copies the text to the new key and drops the old', () async {
+    SharedPreferences.setMockInitialValues({'ans_1_translate_0': 'friend'});
+    final store = ExerciseAnswerStore();
+
+    await store.moveAnswer('ans_1_translate_0', 'ans_en_1_translate_0');
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('ans_en_1_translate_0'), 'friend');
+    expect(prefs.containsKey('ans_1_translate_0'), isFalse);
+  });
+
   test('setAnswer and answer round-trip text', () async {
     final store = ExerciseAnswerStore();
     final key = store.answerKey(1, 'translate', 0);

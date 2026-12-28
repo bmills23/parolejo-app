@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../state/providers.dart';
 import 'appendices_screen.dart';
 import 'markdown_screen.dart';
 import 'about_screen.dart';
+
+/// Whether the course has an after-the-course page in this language. Upstream
+/// leaves it empty in many.
+final _hasPostProvider = FutureProvider.family<bool, String>(
+  (ref, lang) async => (await rootBundle.loadString(
+    'assets/content/lang/$lang/post.md',
+  )).trim().isNotEmpty,
+);
 
 /// Reference tab: appendices + the course's prose pages + about.
 class ReferenceScreen extends ConsumerWidget {
@@ -42,19 +51,20 @@ class ReferenceScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            ListTile(
-              leading: const Icon(Icons.flag_outlined),
-              title: const Text('After the course'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => MarkdownScreen(
-                    title: 'After the course',
-                    assetPath: 'assets/content/lang/$lang/post.md',
+            if (ref.watch(_hasPostProvider(lang)).value ?? false)
+              ListTile(
+                leading: const Icon(Icons.flag_outlined),
+                title: const Text('After the course'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => MarkdownScreen(
+                      title: 'After the course',
+                      assetPath: 'assets/content/lang/$lang/post.md',
+                    ),
                   ),
                 ),
               ),
-            ),
             ListTile(
               leading: const Icon(Icons.workspace_premium_outlined),
               title: const Text('About & credits'),

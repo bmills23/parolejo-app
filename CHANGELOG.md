@@ -7,12 +7,13 @@ Format: one `## VERSION (YYYY-MM-DD)` heading per release, then one `- ` line pe
 the newest version's notes under 500 characters (Google Play's limit). `test/changelog_test.dart`
 checks the format, the limit, and that the newest version matches `pubspec.yaml`.
 
-## 0.7.0 (2026-12-18)
+## 0.7.0 (2026-12-28)
 
 - Refresh: a two-minute review of a finished lesson. Hear a sentence, meet four of its words again, complete one ending and answer one question about the story.
 - Finished lessons come back for a refresh after 1, 3, 7 and 21 days. The Home screen shows what is due.
 - Optional reminders on the day a refresh is due. Set the time in Settings.
 - The lesson text scrolls to keep the spoken word on screen.
+- Fixes for audio, reminders, large text, landscape and screen readers.
 
 ## 0.6.0 (2026-12-17)
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../audio/lesson_audio_controller.dart';
+import '../../audio/resume_point.dart';
 import '../../logic/time_format.dart';
 
 /// A scrubbable lesson audio player: replay, play/pause, seek slider, time,
@@ -39,8 +40,14 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
   static const _speeds = [0.25, 0.5, 0.75, 1.0];
 
   double? _dragSeconds; // local override while dragging the slider
-  Duration _lastPosition = Duration.zero;
   Duration _duration = Duration.zero;
+
+  /// The last position shown; null until there is one.
+  Duration? _lastPosition;
+
+  /// Whether the player is at this lesson's own place. Until then it reports
+  /// the start, or wherever the previous lesson was, which must not be saved.
+  bool _placed = false;
 
   @override
   void initState() {
@@ -48,23 +55,42 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
     _init();
   }
 
+  /// Runs to the end even if the learner leaves this tab meanwhile: coming
+  /// back finds the lesson loaded and leaves the position alone.
   Future<void> _init() async {
     final c = widget.controller;
-    await c.loadLesson(widget.lessonIndex, widget.title);
-    await c.setSpeed(widget.initialSpeed);
-    final resume = await widget.loadResumeSeconds?.call();
-    if (!mounted) return;
-    if (resume != null && resume > 0) {
-      await c.seek(Duration(seconds: resume));
+    final lesson = widget.lessonIndex;
+    final title = widget.title;
+    final speed = widget.initialSpeed;
+    final loadResumeSeconds = widget.loadResumeSeconds;
+    if (c.loadedLesson == lesson) {
+      _placed = true;
+      await c.setSpeed(speed);
+      return;
     }
+    // Read before anything can save a new position for this lesson.
+    final saved = loadResumeSeconds?.call();
+    await c.loadLesson(lesson, title);
+    await c.setSpeed(speed);
+    // Another lesson was asked for while this one was loading.
+    if (c.loadedLesson != lesson) return;
+    final resume = await saved ?? 0;
+    if (resume > 0) {
+      final position = Duration(seconds: resume);
+      await c.seek(position);
+      _lastPosition = position;
+    }
+    _placed = true;
   }
 
   void _savePosition() {
-    // Don't remember the very end, so a finished lesson restarts cleanly.
-    final atEnd =
-        _duration > Duration.zero &&
-        _lastPosition >= _duration - const Duration(seconds: 2);
-    widget.onSavePosition?.call(atEnd ? 0 : _lastPosition.inSeconds);
+    final position = _lastPosition;
+    if (!_placed ||
+        position == null ||
+        widget.controller.loadedLesson != widget.lessonIndex) {
+      return;
+    }
+    widget.onSavePosition?.call(resumeSeconds(position, _duration));
   }
 
   @override
@@ -88,7 +114,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
           stream: c.positionStream,
           builder: (context, posSnap) {
             final position = posSnap.data ?? Duration.zero;
-            _lastPosition = position;
+            if (posSnap.hasData) _lastPosition = position;
             final maxSec = duration.inSeconds.toDouble();
             final posSec = position.inSeconds.toDouble().clamp(0.0, maxSec);
             final sliderValue = _dragSeconds ?? posSec;
@@ -111,6 +137,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                         final playing = playSnap.data ?? false;
                         return IconButton(
                           iconSize: 44,
+                          tooltip: playing ? 'Pause' : 'Play',
                           icon: Icon(
                             playing ? Icons.pause_circle : Icons.play_circle,
                           ),

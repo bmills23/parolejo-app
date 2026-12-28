@@ -56,21 +56,29 @@ class _ExerciseCompleteTabState extends ConsumerState<ExerciseCompleteTab> {
     final rowWidgets = <Widget>[];
     for (var i = 0; i < widget.rows.length; i++) {
       final segs = <Widget>[];
+      final blanks = widget.rows[i].segments.where((s) => s.isBlank).length;
+      var blank = 0;
       for (var j = 0; j < widget.rows[i].segments.length; j++) {
         final s = widget.rows[i].segments[j];
         if (s.isBlank) {
           final useSemantic =
               _blankIsStandalone(widget.rows[i].segments, j) &&
               isEligibleContentWord(s.solvo);
+          final field = AnswerField(
+            controller: _fields.controllers[k],
+            solvo: s.solvo,
+            context: useSemantic
+                ? AnswerCheckContext.eoContentWord(synonyms: synonyms)
+                : const AnswerCheckContext.exact(),
+            width: 80,
+          );
+          // A single blank is read out with its sentence. Several blanks in
+          // one sentence have no name of their own, so number them.
+          blank++;
           segs.add(
-            AnswerField(
-              controller: _fields.controllers[k],
-              solvo: s.solvo,
-              context: useSemantic
-                  ? AnswerCheckContext.eoContentWord(synonyms: synonyms)
-                  : const AnswerCheckContext.exact(),
-              width: 80,
-            ),
+            blanks > 1
+                ? Semantics(label: 'Blank $blank of $blanks', child: field)
+                : field,
           );
           k++;
         } else {
