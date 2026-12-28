@@ -1,0 +1,113 @@
+# Sends a ntfy push when someone outside the project opens or reopens an issue,
+# or comments on one. Pull request comments, bots and maintainers are skipped.
+#
+# Repository secrets (nothing is sent if any one is missing):
+#   NTFY_URL    server root, for example https://ntfy.sh
+#   NTFY_TOPIC  topic for issues, separate from the security alarm topic
+#   NTFY_TOKEN  access token that can publish to that topic
+#
+# Optional repository variable:
+#   NTFY_SKIP_LOGIN  one login whose actions never notify. A private org member
+#                    can show up as CONTRIBUTOR, which the association check
+#                    below does not catch.
+#
+# Public repositories pay no Actions minutes.
+#
+# Every event field is written by strangers: pass it through env, never put a
+# ${{ }} expression inside the run script.
+name: ntfy for issues
+
+on:
+  issues:
+    types: [opened, reopened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+# One group per event, so a new notification never cancels a different one.
+concurrency:
+  group: ntfy-${{ github.event_name }}-${{ github.event.action }}-${{ github.event.comment.id || github.event.issue.id }}
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    if: >-
+      github.event.sender.type != 'Bot' &&
+      github.event.sender.login != vars.NTFY_SKIP_LOGIN &&
+      !github.event.issue.pull_request &&
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+      github.event_name == 'issue_comment'
+      && github.event.comment.author_association
+      || github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Publish to ntfy
+        shell: bash
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          REPO_FULL_NAME: ${{ github.event.repository.full_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          AUTHOR: ${{ github.event.comment.user.login || github.event.issue.user.login }}
+          CLICK_URL: ${{ github.event.comment.html_url || github.event.issue.html_url }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$NTFY_URL" ] || [ -z "$NTFY_TOPIC" ] || [ -z "$NTFY_TOKEN" ]; then
+            echo "ntfy is not set up, nothing sent"
+            exit 0
+          fi
+
+          payload=$(jq -n \
+            --arg topic "$NTFY_TOPIC" \
+            --arg event "$EVENT_NAME" \
+            --arg action "$EVENT_ACTION" \
+            --arg repo "$REPO_NAME" \
+            --arg full_name "$REPO_FULL_NAME" \
+            --arg number "$ISSUE_NUMBER" \
+            --arg title "$ISSUE_TITLE" \
+            --arg comment "$COMMENT_BODY" \
+            --arg author "$AUTHOR" \
+            --arg click "$CLICK_URL" '
+              def oneline: gsub("[\r\n]+"; " ");
+              ($event == "issue_comment") as $is_comment
+              # The .github repository of this org holds the TerminaLLM issues.
+              | (if $full_name == "terminallm-issues/.github" then "terminallm" else $repo end) as $name
+              | {
+                  topic: $topic,
+                  title: (if $is_comment
+                          then "\($name): new comment on issue #\($number)"
+                          else "\($name): issue #\($number) \($action)"
+                          end),
+                  message: ([($title | oneline | .[0:120])]
+                            + (if $is_comment then [$comment | oneline | .[0:200]] else [] end)
+                            + [$author]
+                            | join("\n")),
+                  click: $click,
+                  tags: ["issue"],
+                  priority: 3
+                }')
+
+          # The response and curl's own errors can name the topic or the server,
+          # so neither is printed. Only the status and exit code are.
+          rc=0
+          status=$(printf '%s' "$payload" | curl --fail-with-body --silent --show-error \
+            --max-time 20 --retry 2 \
+            --header "Authorization: Bearer $NTFY_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data-binary @- \
+            --output /dev/null --write-out '%{http_code}' \
+            "$NTFY_URL" 2>/dev/null) || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            echo "ntfy publish failed (HTTP $status, curl exit $rc)"
+            exit 1
+          fi
+          echo "ntfy message sent"
